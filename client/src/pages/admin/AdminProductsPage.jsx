@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Package,
@@ -14,6 +15,8 @@ import {
   X,
   PoundSterling,
   Tag,
+  ExternalLink,
+  RotateCcw,
 } from 'lucide-react';
 import api from '../../lib/api';
 import { formatGBP } from '../../lib/utils';
@@ -40,6 +43,7 @@ export function AdminProductsPage() {
   const [images, setImages] = useState([]);
   const [imageInput, setImageInput] = useState('');
   const [formError, setFormError] = useState('');
+  const [actionBanner, setActionBanner] = useState({ type: '', message: '' });
   const [uploadingImage, setUploadingImage] = useState(false);
 
   // Specifications builder
@@ -187,6 +191,9 @@ export function AdminProductsPage() {
       queryClient.invalidateQueries({ queryKey: ['public-products'] });
       queryClient.invalidateQueries({ queryKey: ['admin-overview'] });
     },
+    onError: (err) => {
+      setActionBanner({ type: 'error', message: err.response?.data?.message || 'Error updating publication status' });
+    },
   });
 
   // Delete product
@@ -199,6 +206,31 @@ export function AdminProductsPage() {
       queryClient.invalidateQueries({ queryKey: ['admin-products'] });
       queryClient.invalidateQueries({ queryKey: ['public-products'] });
       queryClient.invalidateQueries({ queryKey: ['admin-overview'] });
+      setActionBanner({ type: 'success', message: 'Product deleted successfully.' });
+    },
+    onError: (err) => {
+      setActionBanner({ type: 'error', message: err.response?.data?.message || 'Error deleting product' });
+    },
+  });
+
+  // Clear all seed / demo data
+  const clearSeedMutation = useMutation({
+    mutationFn: async () => {
+      const res = await api.delete('/settings/clear-seed');
+      return res.data;
+    },
+    onSuccess: (res) => {
+      queryClient.invalidateQueries();
+      setActionBanner({
+        type: 'success',
+        message: res.message || 'All seed/demo data has been cleared.',
+      });
+    },
+    onError: (err) => {
+      setActionBanner({
+        type: 'error',
+        message: err.response?.data?.message || 'Error clearing seed data',
+      });
     },
   });
 
@@ -245,14 +277,49 @@ export function AdminProductsPage() {
           </p>
         </div>
 
-        <button
-          onClick={openCreateModal}
-          className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs shadow-md transition-all self-start sm:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add New Modular Dwelling</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <button
+            type="button"
+            disabled={clearSeedMutation.isPending}
+            onClick={() => {
+              if (
+                confirm(
+                  'Supprimer toutes les données de démonstration (produits, catégories, avis, commandes de test) ? Votre compte administrateur et vos paramètres seront conservés.'
+                )
+              ) {
+                clearSeedMutation.mutate();
+              }
+            }}
+            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs transition-all"
+          >
+            <RotateCcw className="w-4 h-4" />
+            <span>{clearSeedMutation.isPending ? 'Suppression...' : 'Supprimer données Seed'}</span>
+          </button>
+
+          <button
+            onClick={openCreateModal}
+            className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs shadow-md transition-all"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add New Modular Dwelling</span>
+          </button>
+        </div>
       </div>
+
+      {actionBanner.message && (
+        <div
+          className={`p-3.5 rounded-2xl text-xs font-semibold flex items-center justify-between ${
+            actionBanner.type === 'error'
+              ? 'bg-rose-50 border border-rose-200 text-rose-700'
+              : 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+          }`}
+        >
+          <span>{actionBanner.message}</span>
+          <button onClick={() => setActionBanner({ type: '', message: '' })} className="ml-3 opacity-70 hover:opacity-100">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Search */}
       <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm max-w-md relative">
@@ -337,7 +404,16 @@ export function AdminProductsPage() {
                         <span>{p.isPublished ? 'Published' : 'Draft'}</span>
                       </button>
                     </td>
-                    <td className="py-3 px-4 text-right space-x-1">
+                    <td className="py-3 px-4 text-right space-x-1 whitespace-nowrap">
+                      <Link
+                        to={`/products/${p.slug || p._id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex p-1.5 rounded-lg text-slate-500 hover:text-emerald-700 hover:bg-emerald-50"
+                        title="View Product"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </Link>
                       <button
                         onClick={() => openEditModal(p)}
                         className="p-1.5 rounded-lg text-slate-500 hover:text-brand-800 hover:bg-slate-100"
@@ -415,12 +491,25 @@ export function AdminProductsPage() {
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs"
                     required
                   >
-                    {categories.map((c) => (
-                      <option key={c._id} value={c._id}>
-                        {c.name}
-                      </option>
-                    ))}
+                    {categories.length === 0 ? (
+                      <option value="">No categories — create one first</option>
+                    ) : (
+                      categories.map((c) => (
+                        <option key={c._id} value={c._id}>
+                          {c.name}
+                        </option>
+                      ))
+                    )}
                   </select>
+                  {categories.length === 0 && (
+                    <p className="text-[11px] text-amber-700 mt-1">
+                      Please create a category first in{' '}
+                      <Link to="/admin/categories" className="underline font-semibold">
+                        Categories Management
+                      </Link>
+                      .
+                    </p>
+                  )}
                 </div>
 
                 <div>

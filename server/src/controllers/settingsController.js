@@ -1,5 +1,11 @@
 import { StoreSettings } from '../models/StoreSettings.js';
 import { AuditLog } from '../models/AuditLog.js';
+import { Product } from '../models/Product.js';
+import { Category } from '../models/Category.js';
+import { Review } from '../models/Review.js';
+import { Order } from '../models/Order.js';
+import { Customer } from '../models/Customer.js';
+import { PaymentRecord } from '../models/PaymentRecord.js';
 
 export async function getStoreSettings(req, res, next) {
   try {
@@ -150,6 +156,36 @@ export async function updateGeneralSettings(req, res, next) {
       success: true,
       message: 'General store settings updated successfully',
       data: settings,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function clearSeedData(req, res, next) {
+  try {
+    await Promise.all([
+      Product.deleteMany({}),
+      Category.deleteMany({}),
+      Review.deleteMany({}),
+      Order.deleteMany({}),
+      Customer.deleteMany({}),
+      PaymentRecord.deleteMany({}),
+    ]);
+
+    if (req.admin) {
+      await AuditLog.create({
+        adminEmail: req.admin.email,
+        action: 'CLEAR_SEED_DATA',
+        targetType: 'System',
+        targetId: 'all_demo_collections',
+        details: 'Administrator cleared all demo/seed products, categories, testimonials, orders, and customers',
+      });
+    }
+
+    return res.json({
+      success: true,
+      message: 'All seed/demo data (products, categories, testimonials, orders) has been deleted.',
     });
   } catch (error) {
     next(error);

@@ -3,6 +3,7 @@ import {
   getStoreSettings,
   updateFinancialSettings,
   updateGeneralSettings,
+  clearSeedData,
 } from '../controllers/settingsController.js';
 import { protectAdmin } from '../middleware/auth.js';
 
@@ -14,5 +15,6 @@ router.get('/', getStoreSettings);
 // Admin: Configure financial & general settings
 router.put('/financial', protectAdmin, updateFinancialSettings);
 router.put('/general', protectAdmin, updateGeneralSettings);
+router.delete('/clear-seed', protectAdmin, clearSeedData);
 
 export default router;

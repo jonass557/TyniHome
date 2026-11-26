@@ -51,7 +51,8 @@ export function TestimonialsCarousel() {
     return null;
   }
 
-  const current = testimonials[activeIndex];
+  const safeIndex = activeIndex >= testimonials.length ? 0 : activeIndex;
+  const current = testimonials[safeIndex];
 
   return (
     <section className="py-20 bg-gradient-to-b from-white via-slate-50 to-white border-b border-slate-200/80 relative overflow-hidden">

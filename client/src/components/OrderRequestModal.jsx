@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -63,6 +63,12 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
   const currentQty = watch('quantity') || 1;
   const currentPreference = watch('paymentPreference');
 
+  useEffect(() => {
+    if (isOpen) {
+      setValue('paymentPreference', allowPartial ? 'partial_deposit' : 'full_payment');
+    }
+  }, [isOpen, allowPartial, setValue]);
+
   // Real-time calculation using dynamic settings from MongoDB
   const financials = calculateFinancials({
     unitPrice: effectivePrice,
@@ -116,20 +122,21 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full overflow-hidden border border-slate-200 relative my-8">
+    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6 animate-in fade-in duration-200">
+      <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col overflow-hidden border border-slate-200 relative">
         {/* Header */}
-        <div className="bg-slate-950 text-white px-6 py-5 flex items-center justify-between border-b border-slate-800">
+        <div className="bg-slate-950 text-white px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between border-b border-slate-800 flex-shrink-0">
           <div>
             <div className="inline-flex items-center space-x-2 text-brand-400 text-xs font-semibold uppercase tracking-wider mb-1">
               <Building className="w-3.5 h-3.5" />
               <span>Bespoke Order Request</span>
             </div>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
+            <h3 className="font-serif text-lg sm:text-2xl font-bold text-white">
               Reserve {product.name}
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
             className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
             aria-label="Close modal"
@@ -139,7 +146,7 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
         </div>
 
         {/* Form Body */}
-        <form onSubmit={handleSubmit(onSubmit)} className="p-6 sm:p-8 space-y-8">
+        <form onSubmit={handleSubmit(onSubmit)} className="overflow-y-auto flex-1 p-4 sm:p-8 space-y-6 sm:space-y-8">
           {/* CRITICAL DISCLAIMER ALERT: NO ONLINE PAYMENT */}
           <div className="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-4 sm:p-5 flex items-start space-x-3 text-amber-900">
             <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
