@@ -228,8 +228,8 @@ export async function sendAdminOrderNotification(order) {
     };
   }
 
-  const recipient = settings.adminNotificationEmail || process.env.ADMIN_NOTIFICATION_EMAIL || 'admin@tinyhome.co.uk';
-  const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+  const recipient = settings.adminNotificationEmail || process.env.ADMIN_NOTIFICATION_EMAIL || 'contact@tinyhometomy.online';
+  const clientUrl = process.env.CLIENT_URL || 'https://tinyhometomy.online';
   const dashboardUrl = `${clientUrl}/admin/orders?ref=${order.orderReference}`;
 
   const subject = `[NEW ORDER REQUEST] ${order.orderReference} - ${order.customer?.fullName} (${formatGBP(order.totalAmount)})`;
@@ -237,11 +237,12 @@ export async function sendAdminOrderNotification(order) {
 
   try {
     const transporter = await getMailerTransporter();
-    const from = process.env.SMTP_FROM || `"${settings.storeName}" <orders@tinyhome.co.uk>`;
+    const from = process.env.SMTP_FROM || `"${settings.storeName}" <${process.env.SMTP_USER || 'contact@tinyhometomy.online'}>`;
 
     await transporter.sendMail({
       from,
       to: recipient,
+      replyTo: order.customer?.email || undefined,
       subject,
       html,
     });
@@ -324,4 +325,84 @@ export async function sendCustomerOrderAcknowledgement(order) {
 
     return { success: false, error: error.message };
   }
+}
+
+/**
+ * Sends a Contact Page Inquiry Email to the professional store email with replyTo set to the visitor
+ */
+export async function sendContactInquiryEmail({ name, email, message }) {
+  const settings = await StoreSettings.findOne();
+  const recipient =
+    settings?.contactEmail ||
+    settings?.adminNotificationEmail ||
+    process.env.ADMIN_NOTIFICATION_EMAIL ||
+    'contact@tinyhometomy.online';
+
+  const storeName = settings?.storeName || 'TinyHome Luxury Living';
+  const subject = `[Contact Site] Nouveau message de ${name}`;
+
+  const escapeHtml = (str = '') =>
+    String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+  const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; background: #f8fafc; padding: 24px; color: #1e293b; }
+    .card { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden; }
+    .header { background: #0f172a; color: #ffffff; padding: 24px 28px; border-bottom: 3px solid #0f766e; }
+    .header h2 { margin: 0; font-size: 20px; }
+    .body { padding: 28px; font-size: 14px; line-height: 1.6; }
+    .meta { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; }
+    .msg { background: #f0fdf4; border-left: 4px solid #0f766e; padding: 16px; border-radius: 6px; white-space: pre-wrap; }
+    .footer { background: #f8fafc; padding: 16px 28px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h2>Nouveau message via ${escapeHtml(storeName)}</h2>
+    </div>
+    <div class="body">
+      <div class="meta">
+        <div><strong>Nom :</strong> ${escapeHtml(name)}</div>
+        <div><strong>Email :</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></div>
+      </div>
+      <p><strong>Message :</strong></p>
+      <div class="msg">${escapeHtml(message)}</div>
+    </div>
+    <div class="footer">
+      Répondez directement à cet e-mail pour écrire à ${escapeHtml(name)} (${escapeHtml(email)}).
+    </div>
+  </div>
+</body>
+</html>
+  `;
+
+  const transporter = await getMailerTransporter();
+  const from = process.env.SMTP_FROM || `"${storeName}" <${process.env.SMTP_USER || 'contact@tinyhometomy.online'}>`;
+
+  await transporter.sendMail({
+    from,
+    to: recipient,
+    replyTo: email,
+    subject,
+    html,
+  });
+
+  await EmailLog.create({
+    recipient,
+    subject,
+    emailType: 'contact_inquiry',
+    status: 'sent',
+    htmlPreview: html,
+  });
+
+  return { success: true };
 }

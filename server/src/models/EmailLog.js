@@ -14,7 +14,7 @@ const emailLogSchema = new mongoose.Schema(
     },
     emailType: {
       type: String,
-      enum: ['admin_notification', 'customer_acknowledgement', 'status_update', 'custom_customer_email'],
+      enum: ['admin_notification', 'customer_acknowledgement', 'status_update', 'custom_customer_email', 'contact_inquiry'],
       required: true,
     },
     orderReference: {

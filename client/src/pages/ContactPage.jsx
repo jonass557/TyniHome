@@ -1,17 +1,29 @@
 import React, { useState } from 'react';
 import { useSettings } from '../context/SettingsContext';
+import api from '../lib/api';
 import { Mail, Phone, MapPin, MessageCircle, Send, CheckCircle2, Clock } from 'lucide-react';
 
 export function ContactPage() {
   const { settings } = useSettings();
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError('');
+    setLoading(true);
+    try {
+      await api.post('/contact', { name, email, message });
+      setSubmitted(true);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to send your inquiry right now. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -110,6 +122,11 @@ export function ContactPage() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
                 <h3 className="font-serif text-xl font-bold text-slate-900 mb-2">Send an Inquiry</h3>
+                {error && (
+                  <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium">
+                    {error}
+                  </div>
+                )}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
                   <input
@@ -145,10 +162,11 @@ export function ContactPage() {
                 </div>
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2"
+                  disabled={loading}
+                  className="w-full py-3.5 px-6 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-60 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center space-x-2"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Submit Inquiry</span>
+                  <span>{loading ? 'Sending...' : 'Submit Inquiry'}</span>
                 </button>
               </form>
             )}

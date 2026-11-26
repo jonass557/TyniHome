@@ -13,7 +13,7 @@ export async function getMailerTransporter() {
   const pass = process.env.SMTP_PASS;
 
   if (host && user && pass) {
-    transporter = nodemailer.createTransporter({
+    transporter = nodemailer.createTransport({
       host,
       port,
       secure: process.env.SMTP_SECURE === 'true' || port === 465,
@@ -27,7 +27,7 @@ export async function getMailerTransporter() {
     // Development fallback using Ethereal test account or simulated logger
     try {
       const testAccount = await nodemailer.createTestAccount();
-      transporter = nodemailer.createTransporter({
+      transporter = nodemailer.createTransport({
         host: 'smtp.ethereal.email',
         port: 587,
         secure: false,
