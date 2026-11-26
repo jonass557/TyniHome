@@ -2,6 +2,7 @@
   "name": "tinyhome-order-platform",
   "version": "1.0.0",
   "description": "Premium E-Commerce Platform - Order Request and Administration System",
+  "type": "module",
   "private": true,
   "workspaces": [
     "server",
