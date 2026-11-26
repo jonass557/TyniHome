@@ -228,7 +228,13 @@ export async function sendAdminOrderNotification(order) {
     };
   }
 
-  const recipient = settings.adminNotificationEmail || process.env.ADMIN_NOTIFICATION_EMAIL || 'contact@tinyhometomy.online';
+  const envAdminEmail = process.env.ADMIN_NOTIFICATION_EMAIL;
+  const recipient =
+    (settings.adminNotificationEmail && settings.adminNotificationEmail !== 'admin@tinyhome.co.uk'
+      ? settings.adminNotificationEmail
+      : envAdminEmail) ||
+    settings.adminNotificationEmail ||
+    'contact@tinyhometomy.online';
   const clientUrl = process.env.CLIENT_URL || 'https://tinyhometomy.online';
   const dashboardUrl = `${clientUrl}/admin/orders?ref=${order.orderReference}`;
 

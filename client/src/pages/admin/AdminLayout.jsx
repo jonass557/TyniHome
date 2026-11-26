@@ -17,12 +17,14 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { io } from 'socket.io-client';
+import { useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../../context/AuthContext';
 import { useSettings } from '../../context/SettingsContext';
 
 export function AdminLayout() {
   const { admin, loading, logout } = useAuth();
   const { settings } = useSettings();
+  const queryClient = useQueryClient();
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -48,6 +50,8 @@ export function AdminLayout() {
 
     socket.on('order:new', (order) => {
       setNewOrderAlert(order);
+      queryClient.invalidateQueries({ queryKey: ['admin-orders'] });
+      queryClient.invalidateQueries({ queryKey: ['admin-overview'] });
       // Automatically clear banner after 10 seconds
       setTimeout(() => setNewOrderAlert(null), 10000);
     });
