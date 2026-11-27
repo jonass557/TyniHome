@@ -127,14 +127,8 @@ export async function deleteCategory(req, res, next) {
       return res.status(404).json({ success: false, message: 'Category not found' });
     }
 
-    // Check if any product is assigned to this category
-    const productsInCat = await Product.countDocuments({ category: category._id });
-    if (productsInCat > 0) {
-      return res.status(400).json({
-        success: false,
-        message: `Cannot delete category. ${productsInCat} products are currently assigned to it. Please reassign them first.`,
-      });
-    }
+    // Deleting a category permanently deletes all products belonging to it
+    const deletedProducts = await Product.deleteMany({ category: category._id });
 
     await category.deleteOne();
 
@@ -144,11 +138,15 @@ export async function deleteCategory(req, res, next) {
         action: 'DELETE_CATEGORY',
         targetType: 'Category',
         targetId: req.params.id,
-        details: `Deleted category: ${category.name}`,
+        details: `Deleted category "${category.name}" and ${deletedProducts.deletedCount || 0} associated product(s)`,
       });
     }
 
-    return res.json({ success: true, message: 'Category deleted successfully' });
+    return res.json({
+      success: true,
+      message: `Category and ${deletedProducts.deletedCount || 0} associated product(s) deleted successfully`,
+      deletedProductsCount: deletedProducts.deletedCount || 0,
+    });
   } catch (error) {
     next(error);
   }

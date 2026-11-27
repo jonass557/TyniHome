@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Shield, Lock, Mail, ArrowRight, AlertCircle, KeyRound, Building } from 'lucide-react';
+import { Shield, Lock, Mail, AlertCircle } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useSettings } from '../../context/SettingsContext';
 
 export function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -10,7 +9,6 @@ export function AdminLoginPage() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const { login } = useAuth();
-  const { settings } = useSettings();
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
@@ -30,13 +28,6 @@ export function AdminLoginPage() {
     } finally {
       setSubmitting(false);
     }
-  };
-
-  // Quick fill helper for the seeded credentials
-  const fillSeedCredentials = () => {
-    setEmail('admin@tinyhome.co.uk');
-    setPassword('Admin123!*');
-    setError('');
   };
 
   return (
@@ -67,7 +58,7 @@ export function AdminLoginPage() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-5">
+          <form onSubmit={handleLogin} autoComplete="off" className="space-y-5">
             <div>
               <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                 Administrator Email
@@ -76,9 +67,11 @@ export function AdminLoginPage() {
                 <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
+                  name="admin_email"
+                  autoComplete="off"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@tinyhome.co.uk"
+                  placeholder="Enter administrator email"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-700 bg-slate-950/80 text-white text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none placeholder:text-slate-600"
                   required
                 />
@@ -93,6 +86,8 @@ export function AdminLoginPage() {
                 <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
+                  name="admin_password"
+                  autoComplete="new-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
@@ -111,28 +106,6 @@ export function AdminLoginPage() {
               <span>{submitting ? 'Verifying Credentials...' : 'Sign In to Dashboard'}</span>
             </button>
           </form>
-
-          {/* Quick Seed Credentials Box */}
-          <div className="pt-4 border-t border-slate-800">
-            <div className="bg-slate-950/80 rounded-xl p-3 border border-slate-800 text-xs space-y-2">
-              <div className="flex items-center justify-between text-slate-400">
-                <span className="font-semibold text-slate-300 flex items-center space-x-1.5">
-                  <KeyRound className="w-3.5 h-3.5 text-brand-400" />
-                  <span>Pre-configured Admin Access:</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={fillSeedCredentials}
-                  className="text-brand-400 hover:text-brand-300 font-semibold underline text-[11px]"
-                >
-                  Auto-fill
-                </button>
-              </div>
-              <p className="text-[11px] text-slate-500 font-mono">
-                admin@tinyhome.co.uk / Admin123!*
-              </p>
-            </div>
-          </div>
 
           <div className="text-center pt-2">
             <Link to="/" className="text-xs text-slate-400 hover:text-white transition-colors">
