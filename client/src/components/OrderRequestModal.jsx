@@ -35,6 +35,7 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
 
   // Retrieve dynamic settings from MongoDB
   const allowPartial = settings.allowPartialPayment && !settings.requireFullPaymentOnly;
+  const configuredFullPct = settings.fullPaymentPercentage || 100;
   const configuredDepositPct = settings.defaultDepositPercentage || 65;
   const standardDeliveryFee = settings.standardDeliveryFee || 0;
 
@@ -75,7 +76,26 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
     quantity: currentQty,
     deliveryFee: standardDeliveryFee,
     depositPercentage: configuredDepositPct,
+    fullPaymentPercentage: configuredFullPct,
     paymentPreference: allowPartial ? currentPreference : 'full_payment',
+  });
+
+  const option1Financials = calculateFinancials({
+    unitPrice: effectivePrice,
+    quantity: currentQty,
+    deliveryFee: standardDeliveryFee,
+    depositPercentage: configuredDepositPct,
+    fullPaymentPercentage: configuredFullPct,
+    paymentPreference: 'full_payment',
+  });
+
+  const option2Financials = calculateFinancials({
+    unitPrice: effectivePrice,
+    quantity: currentQty,
+    deliveryFee: standardDeliveryFee,
+    depositPercentage: configuredDepositPct,
+    fullPaymentPercentage: configuredFullPct,
+    paymentPreference: 'partial_deposit',
   });
 
   if (!isOpen || !product) return null;
@@ -401,10 +421,10 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
                   </div>
                   <div className="mt-4 pt-3 border-t border-slate-200/60 pl-6 text-xs space-y-1">
                     <p className="text-slate-600">
-                      Expected Initial Deposit: <strong className="text-emerald-700 font-bold">{formatGBP(financials.expectedInitialPayment)}</strong>
+                      Expected Initial Deposit: <strong className="text-emerald-700 font-bold">{formatGBP(option2Financials.expectedInitialPayment)}</strong>
                     </p>
                     <p className="text-slate-500">
-                      Remaining Balance: <strong className="text-slate-800">{formatGBP(financials.expectedRemainingBalance)}</strong>
+                      Remaining Balance: <strong className="text-slate-800">{formatGBP(option2Financials.expectedRemainingBalance)}</strong>
                     </p>
                   </div>
                 </label>
@@ -432,19 +452,21 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
                         className="w-4 h-4 text-brand-700 focus:ring-brand-700"
                       />
                       <span className="font-semibold text-sm text-slate-900">
-                        Option 1: Full Payment (100%)
+                        Option 1: Full Payment ({configuredFullPct}%)
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 mt-1 pl-6">
-                      Settle 100% of order value at invoice generation for prioritized queue scheduling.
+                      Settle {configuredFullPct}% of order value at invoice generation for prioritized queue scheduling.
                     </p>
                   </div>
                 </div>
                 <div className="mt-4 pt-3 border-t border-slate-200/60 pl-6 text-xs space-y-1">
                   <p className="text-slate-600">
-                    Total Payment: <strong className="text-brand-800 font-bold">{formatGBP(financials.totalAmount)}</strong>
+                    Expected Initial Payment: <strong className="text-brand-800 font-bold">{formatGBP(option1Financials.expectedInitialPayment)}</strong>
                   </p>
-                  <p className="text-slate-500">Remaining Balance: £0.00</p>
+                  <p className="text-slate-500">
+                    Remaining Balance: <strong className="text-slate-800">{formatGBP(option1Financials.expectedRemainingBalance)}</strong>
+                  </p>
                 </div>
               </label>
             </div>

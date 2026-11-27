@@ -80,9 +80,9 @@ export async function createOrderRequest(orderData) {
     expectedRemainingBalance = roundToPence(totalAmount - expectedInitialPayment);
   } else {
     effectivePreference = 'full_payment';
-    depositPercentage = 100;
-    expectedInitialPayment = totalAmount;
-    expectedRemainingBalance = 0;
+    depositPercentage = settings.fullPaymentPercentage || 100;
+    expectedInitialPayment = roundToPence(totalAmount * (depositPercentage / 100));
+    expectedRemainingBalance = roundToPence(totalAmount - expectedInitialPayment);
   }
 
   // 4. Generate unique order reference

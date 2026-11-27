@@ -77,7 +77,7 @@ export function AdminLayout() {
     { label: 'Products', path: '/admin/products', icon: Package },
     { label: 'Categories', path: '/admin/categories', icon: Layers },
     { label: 'Customer Reviews', path: '/admin/testimonials', icon: MessageSquareQuote },
-    { label: 'Financial Settings', path: '/admin/financial-settings', icon: PoundSterling },
+    { label: 'Order % & Finance', path: '/admin/financial-settings', icon: PoundSterling },
     { label: 'Store Branding', path: '/admin/store-settings', icon: Settings },
     { label: 'Audit & Email Logs', path: '/admin/logs', icon: History },
   ];

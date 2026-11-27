@@ -35,6 +35,7 @@ export async function getStoreSettings(req, res, next) {
 export async function updateFinancialSettings(req, res, next) {
   try {
     const {
+      fullPaymentPercentage,
       defaultDepositPercentage,
       allowPartialPayment,
       requireFullPaymentOnly,
@@ -46,6 +47,17 @@ export async function updateFinancialSettings(req, res, next) {
     let settings = await StoreSettings.findOne();
     if (!settings) {
       settings = new StoreSettings();
+    }
+
+    if (fullPaymentPercentage !== undefined) {
+      const pct1 = parseFloat(fullPaymentPercentage);
+      if (isNaN(pct1) || pct1 < 1 || pct1 > 100) {
+        return res.status(400).json({
+          success: false,
+          message: 'Option 1 percentage must be between 1% and 100%',
+        });
+      }
+      settings.fullPaymentPercentage = pct1;
     }
 
     if (defaultDepositPercentage !== undefined) {

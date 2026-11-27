@@ -10,6 +10,7 @@ export function SettingsProvider({ children }) {
     brandPrimaryColor: '#0f766e',
     currencyCode: 'GBP',
     currencySymbol: '£',
+    fullPaymentPercentage: 100,
     defaultDepositPercentage: 65,
     allowPartialPayment: true,
     requireFullPaymentOnly: false,

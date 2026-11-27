@@ -4,12 +4,15 @@ import { PoundSterling, Save, CheckCircle2, AlertCircle, Info, Percent } from 'l
 import api from '../../lib/api';
 import { useSettings } from '../../context/SettingsContext';
 
+const PRESET_OPTION1 = [100, 95, 90, 85, 80];
 const PRESET_PERCENTAGES = [30, 40, 50, 65, 70, 80];
 
 export function AdminFinancialSettingsPage() {
   const queryClient = useQueryClient();
   const { refetchSettings } = useSettings();
 
+  const [fullPct, setFullPct] = useState(100);
+  const [customFullPct, setCustomFullPct] = useState('');
   const [depositPct, setDepositPct] = useState(65);
   const [customPct, setCustomPct] = useState('');
   const [allowPartial, setAllowPartial] = useState(true);
@@ -30,6 +33,7 @@ export function AdminFinancialSettingsPage() {
 
   useEffect(() => {
     if (data) {
+      setFullPct(data.fullPaymentPercentage || 100);
       setDepositPct(data.defaultDepositPercentage || 65);
       setAllowPartial(data.allowPartialPayment ?? true);
       setRequireFull(data.requireFullPaymentOnly ?? false);
@@ -58,14 +62,21 @@ export function AdminFinancialSettingsPage() {
 
   const handleSave = (e) => {
     e.preventDefault();
+    const effectiveFullPct = customFullPct !== '' ? parseFloat(customFullPct) : fullPct;
     const effectivePct = customPct !== '' ? parseFloat(customPct) : depositPct;
 
+    if (isNaN(effectiveFullPct) || effectiveFullPct < 1 || effectiveFullPct > 100) {
+      setErrorMsg('Please specify a valid Option 1 percentage between 1% and 100%');
+      return;
+    }
+
     if (isNaN(effectivePct) || effectivePct < 1 || effectivePct > 100) {
-      setErrorMsg('Please specify a valid deposit percentage between 1% and 100%');
+      setErrorMsg('Please specify a valid Option 2 deposit percentage between 1% and 100%');
       return;
     }
 
     updateMutation.mutate({
+      fullPaymentPercentage: effectiveFullPct,
       defaultDepositPercentage: effectivePct,
       allowPartialPayment: allowPartial,
       requireFullPaymentOnly: requireFull,
@@ -116,14 +127,75 @@ export function AdminFinancialSettingsPage() {
           </div>
         </div>
 
-        {/* 1. Deposit Percentage Configuration */}
+        {/* 1. Option 1 Percentage (Full Payment) */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-4">
             <h3 className="font-serif text-lg font-bold text-slate-900">
-              Default Customer Deposit Percentage (%)
+              Option 1: Full Payment Percentage (%)
             </h3>
             <p className="text-xs text-slate-500 mt-1">
-              Select one of the standard presets or enter any custom percentage. Default is 65%.
+              Configure the percentage applied to Option 1 in the customer order request form (default is 100%).
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <label className="block text-xs font-semibold text-slate-700">Quick Presets (Option 1):</label>
+            <div className="flex flex-wrap gap-2.5">
+              {PRESET_OPTION1.map((pct) => (
+                <button
+                  type="button"
+                  key={pct}
+                  onClick={() => {
+                    setFullPct(pct);
+                    setCustomFullPct('');
+                  }}
+                  className={`px-5 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                    fullPct === pct && customFullPct === ''
+                      ? 'bg-brand-700 text-white shadow-md shadow-brand-700/20'
+                      : 'bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {pct}%
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="max-w-xs">
+            <label className="block text-xs font-semibold text-slate-700 mb-1">
+              Or Enter Custom Option 1 Percentage:
+            </label>
+            <div className="relative">
+              <input
+                type="number"
+                min="1"
+                max="100"
+                step="0.5"
+                value={customFullPct}
+                onChange={(e) => setCustomFullPct(e.target.value)}
+                placeholder={`Current: ${fullPct}%`}
+                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold focus:ring-2 focus:ring-brand-700 focus:outline-none"
+              />
+              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold text-sm">%</span>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            Active Option 1 percentage for new orders:{' '}
+            <strong className="text-brand-800 text-sm font-bold">
+              {customFullPct !== '' ? `${customFullPct}%` : `${fullPct}%`}
+            </strong>
+          </div>
+        </div>
+
+        {/* 2. Option 2 Percentage (Partial Deposit) */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+          <div className="border-b border-slate-100 pb-4">
+            <h3 className="font-serif text-lg font-bold text-slate-900">
+              Option 2: Partial Deposit Percentage (%)
+            </h3>
+            <p className="text-xs text-slate-500 mt-1">
+              Select one of the standard presets or enter any custom percentage for Option 2. Default is 65%.
             </p>
           </div>
 

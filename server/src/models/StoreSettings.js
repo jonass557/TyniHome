@@ -35,12 +35,19 @@ const storeSettingsSchema = new mongoose.Schema(
     },
 
     // Financial Configuration
+    fullPaymentPercentage: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 100,
+      default: 100, // Option 1 default 100%
+    },
     defaultDepositPercentage: {
       type: Number,
       required: true,
       min: 1,
       max: 100,
-      default: 65, // Default 65% as required
+      default: 65, // Option 2 default 65%
     },
     allowPartialPayment: {
       type: Boolean,

@@ -70,14 +70,24 @@ export function AdminOverviewPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => refetch()}
-          disabled={isFetching}
-          className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-all self-start sm:self-auto"
-        >
-          <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
-          <span>Refresh Database Stats</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+          <Link
+            to="/admin/financial-settings"
+            className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold shadow-sm transition-all"
+          >
+            <PoundSterling className="w-3.5 h-3.5" />
+            <span>Modifier les % (Options 1 & 2)</span>
+          </Link>
+
+          <button
+            onClick={() => refetch()}
+            disabled={isFetching}
+            className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-all"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isFetching ? 'animate-spin' : ''}`} />
+            <span>Refresh Database Stats</span>
+          </button>
+        </div>
       </div>
 
       {/* Financial Metrics Cards (Strictly GBP £) */}

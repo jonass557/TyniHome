@@ -28,6 +28,7 @@ export function calculateFinancials({
   quantity = 1,
   deliveryFee = 0,
   depositPercentage = 65,
+  fullPaymentPercentage = 100,
   paymentPreference = 'partial_deposit',
 }) {
   const parsedQty = Math.max(1, parseInt(quantity, 10) || 1);
@@ -37,26 +38,19 @@ export function calculateFinancials({
   const productTotal = Math.round((price * parsedQty + Number.EPSILON) * 100) / 100;
   const grandTotal = Math.round((productTotal + delivery + Number.EPSILON) * 100) / 100;
 
-  if (paymentPreference === 'full_payment') {
-    return {
-      productTotal,
-      deliveryFee: delivery,
-      totalAmount: grandTotal,
-      depositPercentage: 100,
-      expectedInitialPayment: grandTotal,
-      expectedRemainingBalance: 0,
-    };
-  }
+  const activePct =
+    paymentPreference === 'full_payment'
+      ? Math.min(100, Math.max(1, parseFloat(fullPaymentPercentage) || 100))
+      : Math.min(100, Math.max(1, parseFloat(depositPercentage) || 65));
 
-  const effectiveDepositPct = Math.min(100, Math.max(1, parseFloat(depositPercentage) || 65));
-  const expectedInitial = Math.round((grandTotal * (effectiveDepositPct / 100) + Number.EPSILON) * 100) / 100;
+  const expectedInitial = Math.round((grandTotal * (activePct / 100) + Number.EPSILON) * 100) / 100;
   const remaining = Math.round((grandTotal - expectedInitial + Number.EPSILON) * 100) / 100;
 
   return {
     productTotal,
     deliveryFee: delivery,
     totalAmount: grandTotal,
-    depositPercentage: effectiveDepositPct,
+    depositPercentage: activePct,
     expectedInitialPayment: expectedInitial,
     expectedRemainingBalance: remaining,
   };
