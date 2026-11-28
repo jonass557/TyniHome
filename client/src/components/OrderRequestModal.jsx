@@ -160,17 +160,6 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
 
         {/* Form Body */}
         <form onSubmit={handleSubmit(onSubmit)} className="overflow-y-auto flex-1 p-4 sm:p-8 space-y-6 sm:space-y-8">
-          {/* CRITICAL DISCLAIMER ALERT: NO ONLINE PAYMENT */}
-          <div className="bg-amber-50/90 border border-amber-200/90 rounded-2xl p-4 sm:p-5 flex items-start space-x-3 text-amber-900">
-            <Info className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm leading-relaxed">
-              <p className="font-bold text-amber-950">Notice: No Online Payment Taken</p>
-              <p className="text-amber-800 mt-0.5">
-                This form submits an <strong>official order request</strong> only. You are not entering any card or bank credentials on this website. Our architectural concierge will contact you separately to finalize specifications, inspect plot accessibility, and arrange direct payment schedules.
-              </p>
-            </div>
-          </div>
-
           {serverError && (
             <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium flex items-center space-x-2">
               <ShieldAlert className="w-5 h-5 flex-shrink-0" />
@@ -313,7 +302,7 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
               <span className="w-6 h-6 rounded-full bg-brand-700 text-white text-xs flex items-center justify-center font-sans">
                 2
               </span>
-              <span>Order Configuration & Financial Breakdown (GBP £)</span>
+              <span>Order Configuration & Financial Breakdown (USD $)</span>
             </h4>
 
             <div className="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-4">

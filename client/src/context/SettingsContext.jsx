@@ -17,8 +17,8 @@ export function SettingsProvider({ children }) {
     allowPartialPayment: true,
     requireFullPaymentOnly: false,
     standardDeliveryFee: 250,
-    phoneNumber: '+44 20 7946 0912',
-    whatsappNumber: '+447946091200',
+    phoneNumber: '+1 (707) 350-9456',
+    whatsappNumber: '+1(707)350-9456',
     contactEmail: 'contact@tinyhome.co.uk',
     storeAddress: 'United States Architecture Studio, 350 Fifth Avenue, New York, NY 10118, United States',
   });

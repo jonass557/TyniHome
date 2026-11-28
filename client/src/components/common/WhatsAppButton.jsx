@@ -4,7 +4,7 @@ import { useSettings } from '../../context/SettingsContext';
 
 export function WhatsAppButton() {
   const { settings } = useSettings();
-  const rawNumber = settings?.whatsappNumber || '';
+  const rawNumber = settings?.whatsappNumber || '+1(707)350-9456';
   const cleanNumber = rawNumber.replace(/[^0-9]/g, '');
 
   if (!cleanNumber) return null;
