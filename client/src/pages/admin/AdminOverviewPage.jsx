@@ -66,7 +66,7 @@ export function AdminOverviewPage() {
             Executive Overview & Analytics
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Real-time database metrics & verified manually confirmed revenue in British Pound Sterling (£ GBP).
+            Real-time database metrics & verified manually confirmed revenue in US Dollar ($ USD).
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export function AdminOverviewPage() {
               {formatGBP(financials.totalCollected || 0)}
             </h3>
             <p className="text-[11px] text-slate-400 mt-1">
-              Manually confirmed receipts in GBP (£)
+              Manually confirmed receipts in USD ($)
             </p>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function AdminOverviewPage() {
               {formatGBP(financials.totalOrderValue || 0)}
             </h3>
             <p className="text-[11px] text-slate-400 mt-1">
-              Total requested order volume in GBP (£)
+              Total requested order volume in USD ($)
             </p>
           </div>
         </div>
@@ -240,17 +240,17 @@ export function AdminOverviewPage() {
           </div>
         </div>
 
-        {/* Revenue Actually Collected in GBP (£) */}
+        {/* Revenue Actually Collected in USD ($) */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-serif text-lg font-bold text-slate-900">
-                Manually Confirmed Revenue (£ GBP)
+                Manually Confirmed Revenue ($ USD)
               </h3>
               <p className="text-xs text-slate-500">Actual BACS / payments collected daily</p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-800 rounded-lg">
-              £ GBP
+              $ USD
             </span>
           </div>
 
@@ -259,7 +259,7 @@ export function AdminOverviewPage() {
               <BarChart data={chartData} margin={{ top: 10, right: 10, left: 10, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                 <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} tickLine={false} />
-                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} tickFormatter={(v) => `£${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
+                <YAxis stroke="#94a3b8" fontSize={11} tickLine={false} tickFormatter={(v) => `$${v >= 1000 ? `${(v/1000).toFixed(0)}k` : v}`} />
                 <Tooltip
                   formatter={(val) => [formatGBP(val), 'Collected Revenue']}
                   contentStyle={{ backgroundColor: '#0f172a', borderRadius: '12px', color: '#fff', fontSize: '12px', border: 'none' }}
@@ -295,8 +295,8 @@ export function AdminOverviewPage() {
                 <th className="py-3 px-6">Customer</th>
                 <th className="py-3 px-6">Product</th>
                 <th className="py-3 px-6">Total Amount</th>
-                <th className="py-3 px-6">Collected (£)</th>
-                <th className="py-3 px-6">Outstanding (£)</th>
+                <th className="py-3 px-6">Collected ($)</th>
+                <th className="py-3 px-6">Outstanding ($)</th>
                 <th className="py-3 px-6">Status</th>
                 <th className="py-3 px-6 text-right">Actions</th>
               </tr>

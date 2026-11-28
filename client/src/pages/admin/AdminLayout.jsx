@@ -186,7 +186,7 @@ export function AdminLayout() {
               Platform Currency:
             </span>
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-200">
-              British Pound (£ GBP)
+              British Pound ($ USD)
             </span>
           </div>
 

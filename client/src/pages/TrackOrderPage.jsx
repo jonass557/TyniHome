@@ -124,7 +124,7 @@ export function TrackOrderPage() {
                 </span>
                 <div className="text-xs text-slate-500 mt-1 flex items-center space-x-1">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>Submitted on: {new Date(orderData.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+                  <span>Submitted on: {new Date(orderData.createdAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
                 </div>
               </div>
 
@@ -136,7 +136,7 @@ export function TrackOrderPage() {
               </div>
             </div>
 
-            {/* Product & Financial Overview in GBP (£) */}
+            {/* Product & Financial Overview in USD ($) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Product Info */}
               <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 space-y-3">
@@ -157,7 +157,7 @@ export function TrackOrderPage() {
                 </div>
               </div>
 
-              {/* Financial Balances in GBP (£) */}
+              {/* Financial Balances in USD ($) */}
               <div className="bg-slate-50 rounded-2xl p-5 border border-slate-100 space-y-2.5 text-xs sm:text-sm">
                 <h4 className="font-serif text-base font-bold text-slate-900 pb-1">
                   Financial Status (GBP £)
@@ -190,7 +190,7 @@ export function TrackOrderPage() {
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                         <div>
                           <p className="font-semibold text-slate-800">{p.paymentMethod}</p>
-                          <p className="text-slate-400 text-xs">{new Date(p.receivedDate).toLocaleString('en-GB')}</p>
+                          <p className="text-slate-400 text-xs">{new Date(p.receivedDate).toLocaleString('en-US')}</p>
                         </div>
                       </div>
                       <div className="text-right">
@@ -223,7 +223,7 @@ export function TrackOrderPage() {
                         <div className="flex justify-between items-center mb-1">
                           <span className="font-bold text-slate-800">{step.status}</span>
                           <span className="text-slate-400 text-[11px]">
-                            {new Date(step.timestamp).toLocaleString('en-GB')}
+                            {new Date(step.timestamp).toLocaleString('en-US')}
                           </span>
                         </div>
                         {step.comment && <p className="text-slate-600 font-light">{step.comment}</p>}

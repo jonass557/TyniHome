@@ -85,7 +85,7 @@ const orderSchema = new mongoose.Schema(
     // Snapshot of financial amounts at submission time (strictly GBP £)
     currency: {
       type: String,
-      default: 'GBP',
+      default: 'USD',
       immutable: true,
     },
     quantity: {

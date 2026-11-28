@@ -82,7 +82,7 @@ export async function updateFinancialSettings(req, res, next) {
     if (standardDeliveryFee !== undefined) {
       const fee = parseFloat(standardDeliveryFee);
       if (isNaN(fee) || fee < 0) {
-        return res.status(400).json({ success: false, message: 'Delivery fee must be a non-negative number in GBP (£)' });
+        return res.status(400).json({ success: false, message: 'Delivery fee must be a non-negative number in USD ($)' });
       }
       settings.standardDeliveryFee = fee;
     }
@@ -103,7 +103,7 @@ export async function updateFinancialSettings(req, res, next) {
         action: 'UPDATE_FINANCIAL_SETTINGS',
         targetType: 'Settings',
         targetId: settings._id.toString(),
-        details: `Updated deposit percentage to ${settings.defaultDepositPercentage}%, delivery fee to £${settings.standardDeliveryFee}`,
+        details: `Updated deposit percentage to ${settings.defaultDepositPercentage}%, delivery fee to $${settings.standardDeliveryFee}`,
       });
     }
 
@@ -144,8 +144,8 @@ export async function updateGeneralSettings(req, res, next) {
     if (storeLogo !== undefined) settings.storeLogo = storeLogo.trim();
     if (brandPrimaryColor) settings.brandPrimaryColor = brandPrimaryColor.trim();
     if (contactEmail) settings.contactEmail = contactEmail.trim();
-    if (phoneNumber) settings.phoneNumber = phoneNumber.trim();
-    if (whatsappNumber) settings.whatsappNumber = whatsappNumber.trim();
+    if (phoneNumber !== undefined) settings.phoneNumber = phoneNumber.trim();
+    if (whatsappNumber !== undefined) settings.whatsappNumber = whatsappNumber.trim();
     if (storeAddress) settings.storeAddress = storeAddress.trim();
     if (socialLinks) settings.socialLinks = { ...settings.socialLinks, ...socialLinks };
     if (aboutUs !== undefined) settings.aboutUs = aboutUs;

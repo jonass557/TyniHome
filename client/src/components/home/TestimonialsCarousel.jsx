@@ -125,7 +125,7 @@ export function TestimonialsCarousel() {
                     <p className="text-slate-500">{current.customerLocation || 'United Kingdom'}</p>
                   </div>
                   <div className="mt-2 sm:mt-0 text-slate-400">
-                    Published: {new Date(current.publicationDate || current.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                    Published: {new Date(current.publicationDate || current.createdAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </div>
                 </div>
               </div>

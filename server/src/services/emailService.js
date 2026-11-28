@@ -13,7 +13,7 @@ function buildAdminNotificationTemplate({ order, settings, dashboardUrl }) {
   const formattedTotalAmount = formatGBP(order.totalAmount);
   const formattedExpectedDeposit = formatGBP(order.expectedInitialPayment);
   const formattedRemainingBalance = formatGBP(order.expectedRemainingBalance);
-  const formattedDate = new Date(order.createdAt || Date.now()).toLocaleString('en-GB', {
+  const formattedDate = new Date(order.createdAt || Date.now()).toLocaleString('en-US', {
     dateStyle: 'full',
     timeStyle: 'medium',
   });

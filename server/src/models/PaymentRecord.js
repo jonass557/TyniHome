@@ -15,12 +15,12 @@ const paymentRecordSchema = new mongoose.Schema(
     },
     amount: {
       type: Number,
-      required: [true, 'Payment amount in GBP (£) is required'],
+      required: [true, 'Payment amount in USD ($) is required'],
       min: [0.01, 'Payment amount must be greater than zero'],
     },
     currency: {
       type: String,
-      default: 'GBP',
+      default: 'USD',
       immutable: true,
     },
     paymentMethod: {

@@ -23,7 +23,7 @@ export function HeroSection() {
           {/* Eyebrow badge */}
           <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-brand-900/60 border border-brand-700/50 text-brand-300 text-xs font-semibold backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
-            <span>Handcrafted in the United Kingdom &bull; Official Currency: GBP (£)</span>
+            <span>Handcrafted in the United Kingdom &bull; Official Currency: USD ($)</span>
           </div>
 
           {/* Headline */}
@@ -84,7 +84,7 @@ export function HeroSection() {
               </div>
               <div className="text-xs">
                 <p className="font-semibold text-white">Flexible Payments</p>
-                <p className="text-slate-400">Custom deposit in GBP (£)</p>
+                <p className="text-slate-400">Custom deposit in USD ($)</p>
               </div>
             </div>
           </div>

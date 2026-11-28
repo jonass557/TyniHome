@@ -25,7 +25,7 @@ export function Footer() {
             </p>
             <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-brand-400 font-medium">
               <ShieldCheck className="w-4 h-4" />
-              <span>Official Currency: British Pound (£ GBP)</span>
+              <span>Official Currency: British Pound ($ USD)</span>
             </div>
           </div>
 
@@ -124,7 +124,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} {settings.storeName || 'TinyHome Living Ltd'}. Registered in England & Wales. All pricing in GBP (£).</p>
+          <p>&copy; {new Date().getFullYear()} {settings.storeName || 'TinyHome Living Ltd'}. Registered in England & Wales. All pricing in USD ($).</p>
           <div className="flex items-center space-x-6 mt-4 sm:mt-0">
             <Link to="/about" className="hover:text-slate-400">Terms of Service</Link>
             <Link to="/about" className="hover:text-slate-400">Privacy Policy</Link>

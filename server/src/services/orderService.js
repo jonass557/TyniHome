@@ -138,7 +138,7 @@ export async function createOrderRequest(orderData) {
       image: product.images && product.images.length > 0 ? product.images[0] : '',
       categoryName: product.category?.name || 'Modular Home',
     },
-    currency: 'GBP',
+    currency: 'USD',
     quantity: parsedQty,
     unitPrice,
     productTotal,

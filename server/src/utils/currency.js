@@ -1,16 +1,16 @@
 /**
- * British Pound Sterling (£ GBP) Currency Utility
+ * US Dollar ($ USD) Currency Utility
  * 
- * Enforces British Pound Sterling (£ GBP) currency formatting
+ * Enforces US Dollar ($ USD) currency formatting
  * across all calculations, logs, receipts, and emails.
  */
 
-export const CURRENCY_CODE = 'GBP';
-export const CURRENCY_SYMBOL = '£';
+export const CURRENCY_CODE = 'USD';
+export const CURRENCY_SYMBOL = '$';
 
 /**
- * Format a numeric amount to standard GBP currency format.
- * Example: 1000 -> "£1,000.00"
+ * Format a numeric amount to standard USD currency format.
+ * Example: 1000 -> "$1,000.00"
  * @param {number|string} amount 
  * @param {boolean} includeDecimals
  * @returns {string}
@@ -18,9 +18,9 @@ export const CURRENCY_SYMBOL = '£';
 export function formatGBP(amount, includeDecimals = true) {
   const numeric = typeof amount === 'number' ? amount : parseFloat(amount) || 0;
   
-  return new Intl.NumberFormat('en-GB', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'GBP',
+    currency: 'USD',
     minimumFractionDigits: includeDecimals ? 2 : 0,
     maximumFractionDigits: includeDecimals ? 2 : 0,
   }).format(numeric);

@@ -130,7 +130,7 @@ export function ProductDetailsPage() {
                 {product.name}
               </h1>
 
-              {/* Official Price in GBP (£) */}
+              {/* Official Price in USD ($) */}
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
                   Official British Price (GBP £)

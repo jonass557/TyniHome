@@ -6,14 +6,14 @@ export function cn(...inputs) {
 }
 
 /**
- * British Pound Sterling (£ GBP) Formatter
+ * US Dollar ($ USD) Formatter
  * Used across the entire platform
  */
 export function formatGBP(amount, includeDecimals = true) {
   const numeric = typeof amount === 'number' ? amount : parseFloat(amount) || 0;
-  return new Intl.NumberFormat('en-GB', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'GBP',
+    currency: 'USD',
     minimumFractionDigits: includeDecimals ? 2 : 0,
     maximumFractionDigits: includeDecimals ? 2 : 0,
   }).format(numeric);

@@ -36,7 +36,7 @@ const productSchema = new mongoose.Schema(
     },
     price: {
       type: Number,
-      required: [true, 'Price in GBP (£) is required'],
+      required: [true, 'Price in USD ($) is required'],
       min: [0, 'Price cannot be negative'],
     },
     promotionalPrice: {

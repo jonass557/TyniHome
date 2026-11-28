@@ -197,7 +197,7 @@ export function AdminTestimonialsPage() {
                   </div>
                   <p className="text-xs text-slate-500">{t.customerLocation} &bull; {t.customerRole}</p>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Date: {new Date(t.publicationDate || t.createdAt).toLocaleDateString('en-GB')}
+                    Date: {new Date(t.publicationDate || t.createdAt).toLocaleDateString('en-US')}
                   </p>
                 </div>
               </div>

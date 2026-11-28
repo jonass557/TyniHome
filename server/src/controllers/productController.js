@@ -171,7 +171,7 @@ export async function createProduct(req, res, next) {
     if (!name || !shortDescription || !description || price === undefined || !category) {
       return res.status(400).json({
         success: false,
-        message: 'Name, short description, description, category, and price in GBP (£) are required',
+        message: 'Name, short description, description, category, and price in USD ($) are required',
       });
     }
 
@@ -200,7 +200,7 @@ export async function createProduct(req, res, next) {
         action: 'CREATE_PRODUCT',
         targetType: 'Product',
         targetId: product._id.toString(),
-        details: `Created product: ${product.name} (£${product.price})`,
+        details: `Created product: ${product.name} ($${product.price})`,
       });
     }
 

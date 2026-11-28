@@ -372,7 +372,7 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
                   <span className="font-semibold text-slate-800">{formatGBP(financials.deliveryFee)}</span>
                 </div>
                 <div className="flex justify-between text-base font-bold text-slate-900 pt-2 border-t border-slate-200">
-                  <span>Grand Total (GBP)</span>
+                  <span>Grand Total (USD)</span>
                   <span className="font-serif text-lg text-brand-800">{formatGBP(financials.totalAmount)}</span>
                 </div>
               </div>

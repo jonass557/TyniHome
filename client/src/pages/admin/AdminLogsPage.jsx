@@ -89,7 +89,7 @@ export function AdminLogsPage() {
                   {auditLogs.map((log) => (
                     <tr key={log._id} className="hover:bg-slate-50">
                       <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
-                        {new Date(log.createdAt).toLocaleString('en-GB')}
+                        {new Date(log.createdAt).toLocaleString('en-US')}
                       </td>
                       <td className="py-3 px-4 font-semibold text-slate-900">{log.adminEmail}</td>
                       <td className="py-3 px-4 font-mono font-bold text-brand-800">{log.action}</td>
@@ -128,7 +128,7 @@ export function AdminLogsPage() {
                   {emailLogs.map((log) => (
                     <tr key={log._id} className="hover:bg-slate-50">
                       <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
-                        {new Date(log.createdAt).toLocaleString('en-GB')}
+                        {new Date(log.createdAt).toLocaleString('en-US')}
                       </td>
                       <td className="py-3 px-4 font-semibold text-slate-900">{log.recipient}</td>
                       <td className="py-3 px-4 text-slate-500 capitalize">{log.emailType.replace(/_/g, ' ')}</td>

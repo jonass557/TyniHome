@@ -294,7 +294,7 @@ export async function recordManualPayment(req, res, next) {
     if (!numericAmount || numericAmount <= 0) {
       return res.status(400).json({
         success: false,
-        message: 'Please provide a valid payment amount greater than £0.00',
+        message: 'Please provide a valid payment amount greater than $0.00',
       });
     }
 
@@ -308,7 +308,7 @@ export async function recordManualPayment(req, res, next) {
       orderId: order._id,
       orderReference: order.orderReference,
       amount: numericAmount,
-      currency: 'GBP',
+      currency: 'USD',
       paymentMethod: paymentMethod || 'Bank Transfer (BACS / CHAPS)',
       transactionReference: transactionReference || '',
       notes: notes || '',
@@ -329,7 +329,7 @@ export async function recordManualPayment(req, res, next) {
 
     if (newRemaining <= 0) {
       newStatus = 'Fully Paid';
-      statusComment += ' Order is now fully paid in GBP (£).';
+      statusComment += ' Order is now fully paid in USD ($).';
     } else if (order.status === 'New Request' || order.status === 'Request Viewed' || order.status === 'Customer Contacted' || order.status === 'Awaiting Payment') {
       newStatus = 'Deposit Received';
       statusComment += ` Partial deposit received. Remaining balance: ${formatGBP(newRemaining)}.`;
@@ -399,7 +399,7 @@ export async function retryOrderEmail(req, res, next) {
 }
 
 /**
- * Admin: Export orders to CSV (Excel compatible) with strictly GBP (£) formatting
+ * Admin: Export orders to CSV (Excel compatible) with strictly USD ($) formatting
  */
 export async function exportOrdersCSV(req, res, next) {
   try {
@@ -417,16 +417,16 @@ export async function exportOrdersCSV(req, res, next) {
       'Country',
       'Product Name',
       'Quantity',
-      'Unit Price (£)',
-      'Product Total (£)',
-      'Delivery Fee (£)',
-      'Total Amount (£)',
+      'Unit Price ($)',
+      'Product Total ($)',
+      'Delivery Fee ($)',
+      'Total Amount ($)',
       'Payment Preference',
       'Deposit %',
-      'Expected Initial (£)',
-      'Expected Remaining (£)',
-      'Actual Amount Collected (£)',
-      'Actual Outstanding Balance (£)',
+      'Expected Initial ($)',
+      'Expected Remaining ($)',
+      'Actual Amount Collected ($)',
+      'Actual Outstanding Balance ($)',
       'Email Status',
     ];
 

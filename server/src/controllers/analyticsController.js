@@ -91,7 +91,7 @@ export async function getDashboardOverview(req, res, next) {
       const item = dateMap[key];
       timeline.push({
         date: key,
-        label: d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+        label: d.toLocaleDateString('en-US', { day: 'numeric', month: 'short' }),
         orders: item ? item.ordersCount : 0,
         revenue: item ? roundToPence(item.collectedRevenue) : 0,
         volume: item ? roundToPence(item.orderVolume) : 0,
@@ -100,8 +100,8 @@ export async function getDashboardOverview(req, res, next) {
 
     return res.json({
       success: true,
-      currency: 'GBP',
-      currencySymbol: '£',
+      currency: 'USD',
+      currencySymbol: '$',
       counts: {
         totalOrders,
         newOrders,

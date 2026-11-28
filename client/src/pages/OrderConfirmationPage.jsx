@@ -90,7 +90,7 @@ export function OrderConfirmationPage() {
             </p>
           </div>
 
-          {/* Financial Breakdown Snapshot in GBP (£) */}
+          {/* Financial Breakdown Snapshot in USD ($) */}
           {order && (
             <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
               <h3 className="font-serif text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">

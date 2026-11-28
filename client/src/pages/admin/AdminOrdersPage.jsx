@@ -134,7 +134,7 @@ export function AdminOrdersPage() {
     e.preventDefault();
     const amountNum = parseFloat(paymentAmount);
     if (!amountNum || amountNum <= 0) {
-      setPaymentError('Please enter a valid amount in GBP greater than £0.00');
+      setPaymentError('Please enter a valid amount in GBP greater than $0.00');
       return;
     }
 
@@ -309,7 +309,7 @@ export function AdminOrdersPage() {
                   <th className="py-3.5 px-4">Customer</th>
                   <th className="py-3.5 px-4">Product</th>
                   <th className="py-3.5 px-4 text-center">Qty</th>
-                  <th className="py-3.5 px-4">Total Amount (£)</th>
+                  <th className="py-3.5 px-4">Total Amount ($)</th>
                   <th className="py-3.5 px-4">Expected Initial</th>
                   <th className="py-3.5 px-4">Actual Collected</th>
                   <th className="py-3.5 px-4">Outstanding Balance</th>
@@ -356,7 +356,7 @@ export function AdminOrdersPage() {
                         {formatGBP(order.actualRemainingBalance)}
                       </td>
                       <td className="py-3.5 px-4 text-[11px] text-slate-500 whitespace-nowrap">
-                        {new Date(order.createdAt).toLocaleDateString('en-GB')}
+                        {new Date(order.createdAt).toLocaleDateString('en-US')}
                       </td>
                       <td className="py-3.5 px-4 whitespace-nowrap">
                         <StatusBadge status={order.status} />
@@ -424,7 +424,7 @@ export function AdminOrdersPage() {
                     {selectedOrder.data.orderReference}
                   </h3>
                   <span className="text-[11px] text-slate-400 mt-1 block">
-                    Received: {new Date(selectedOrder.data.createdAt).toLocaleString('en-GB')}
+                    Received: {new Date(selectedOrder.data.createdAt).toLocaleString('en-US')}
                   </span>
                 </div>
               </div>
@@ -485,7 +485,7 @@ export function AdminOrdersPage() {
                   className="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-md shadow-emerald-700/20"
                 >
                   <PlusCircle className="w-4 h-4" />
-                  <span>Record Payment Received (£)</span>
+                  <span>Record Payment Received ($)</span>
                 </button>
               </div>
 
@@ -565,7 +565,7 @@ export function AdminOrdersPage() {
                 </div>
               </div>
 
-              {/* Financial Snapshot Breakdown in GBP (£) */}
+              {/* Financial Snapshot Breakdown in USD ($) */}
               <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 space-y-4">
                 <h4 className="font-serif text-lg font-bold text-slate-900 pb-2 border-b border-slate-200">
                   Financial Snapshot & Ledger (Strictly GBP £)
@@ -652,7 +652,7 @@ export function AdminOrdersPage() {
                             <span className="text-slate-500 font-mono text-xs">{p.transactionReference || 'No Ref'}</span>
                           </div>
                           <p className="text-slate-400 text-xs mt-0.5">
-                            Received: {new Date(p.receivedDate).toLocaleString('en-GB')} &bull; Confirmed by {p.recordedBy}
+                            Received: {new Date(p.receivedDate).toLocaleString('en-US')} &bull; Confirmed by {p.recordedBy}
                           </p>
                           {p.notes && <p className="text-slate-600 text-xs italic mt-1">{p.notes}</p>}
                         </div>
@@ -700,7 +700,7 @@ export function AdminOrdersPage() {
                       <div key={i} className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
                         <div className="flex justify-between text-slate-400 text-[11px]">
                           <span className="font-semibold text-slate-700">{note.author}</span>
-                          <span>{new Date(note.createdAt).toLocaleString('en-GB')}</span>
+                          <span>{new Date(note.createdAt).toLocaleString('en-US')}</span>
                         </div>
                         <p className="text-slate-800 font-light">{note.note}</p>
                       </div>
@@ -721,7 +721,7 @@ export function AdminOrdersPage() {
                       </div>
                       <div className="text-right text-[11px] text-slate-400">
                         <span>{hist.changedBy}</span>
-                        <span className="block">{new Date(hist.timestamp).toLocaleString('en-GB')}</span>
+                        <span className="block">{new Date(hist.timestamp).toLocaleString('en-US')}</span>
                       </div>
                     </div>
                   ))}
@@ -740,7 +740,7 @@ export function AdminOrdersPage() {
           <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200 space-y-6">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="font-serif text-xl font-bold text-slate-900">
-                Record Payment Received (£ GBP)
+                Record Payment Received ($ USD)
               </h3>
               <button
                 onClick={() => setPaymentModalOpen(false)}
@@ -763,10 +763,10 @@ export function AdminOrdersPage() {
             <form onSubmit={handleRecordPaymentSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Amount Received in British Pounds (£) <span className="text-rose-500">*</span>
+                  Amount Received in US Dollars ($) <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-slate-500">£</span>
+                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-slate-500">$</span>
                   <input
                     type="number"
                     step="0.01"

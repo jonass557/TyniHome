@@ -120,9 +120,9 @@ export function AdminFinancialSettingsPage() {
         <div className="bg-brand-50/70 border border-brand-200/80 rounded-2xl p-5 flex items-start space-x-3 text-brand-900">
           <PoundSterling className="w-5 h-5 text-brand-700 flex-shrink-0 mt-0.5" />
           <div className="text-xs leading-relaxed">
-            <p className="font-bold text-brand-950">Official Platform Currency: British Pound Sterling (£ GBP)</p>
+            <p className="font-bold text-brand-950">Official Platform Currency: US Dollar ($ USD)</p>
             <p className="text-brand-800 mt-0.5">
-              All product prices, deposit thresholds, delivery fees, and order balances are strictly calculated and stored in GBP (£). Existing orders retain their historical snapshot and will never be modified.
+              All product prices, deposit thresholds, delivery fees, and order balances are strictly calculated and stored in USD ($). Existing orders retain their historical snapshot and will never be modified.
             </p>
           </div>
         </div>
@@ -307,7 +307,7 @@ export function AdminFinancialSettingsPage() {
           </div>
         </div>
 
-        {/* 3. Delivery Fee in GBP (£) */}
+        {/* 3. Delivery Fee in USD ($) */}
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
           <div className="border-b border-slate-100 pb-4">
             <h3 className="font-serif text-lg font-bold text-slate-900">
@@ -320,10 +320,10 @@ export function AdminFinancialSettingsPage() {
 
           <div className="max-w-xs">
             <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Standard UK Delivery Fee (£):
+              Standard UK Delivery Fee ($):
             </label>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-slate-500">£</span>
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-slate-500">$</span>
               <input
                 type="number"
                 min="0"

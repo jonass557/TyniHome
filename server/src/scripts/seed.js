@@ -58,8 +58,8 @@ export async function seedDatabase(force = false) {
     storeTagline: 'Architect-Designed Sustainable Modular Homes & Luxury Retreats',
     storeLogo: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=300&q=80',
     brandPrimaryColor: '#0f766e',
-    currencyCode: 'GBP',
-    currencySymbol: '£',
+    currencyCode: 'USD',
+    currencySymbol: '$',
     defaultDepositPercentage: 65,
     allowPartialPayment: true,
     requireFullPaymentOnly: false,
@@ -80,7 +80,7 @@ export async function seedDatabase(force = false) {
     termsAndConditions: 'All orders submitted through this website represent reservations and order requests. No automated payment is processed online. Our concierge will contact you within 24 hours to review site suitability, schedule a technical consultation, and provide formal payment instructions.',
     privacyPolicy: 'We value your privacy. Your information is retained solely to coordinate order requests, delivery surveys, and manufacture agreements.',
   });
-  console.log('[Seed] Created StoreSettings with default 65% deposit and GBP (£) currency.');
+  console.log('[Seed] Created StoreSettings with default 65% deposit and USD ($) currency.');
 
   // 3. Seed Categories
   const categoriesData = [
@@ -362,7 +362,7 @@ export async function seedDatabase(force = false) {
       image: p1.images[0],
       categoryName: 'Bespoke Tiny Homes',
     },
-    currency: 'GBP',
+    currency: 'USD',
     quantity: 1,
     unitPrice: 44950,
     productTotal: 44950,
@@ -415,7 +415,7 @@ export async function seedDatabase(force = false) {
     orderId: sampleOrder1._id,
     orderReference: sampleOrder1.orderReference,
     amount: 29380,
-    currency: 'GBP',
+    currency: 'USD',
     paymentMethod: 'Bank Transfer (BACS / CHAPS)',
     transactionReference: 'BACS-2026-9921',
     notes: 'Initial 65% deposit received into Barclays Business Account',
@@ -444,7 +444,7 @@ export async function seedDatabase(force = false) {
       image: p2.images[0],
       categoryName: 'Garden Studios & Offices',
     },
-    currency: 'GBP',
+    currency: 'USD',
     quantity: 1,
     unitPrice: 19950,
     productTotal: 19950,

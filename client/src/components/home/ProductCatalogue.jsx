@@ -60,7 +60,7 @@ export function ProductCatalogue({ selectedCategory, onSelectCategory }) {
         {/* Section Title */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold uppercase tracking-wider mb-3">
-            <span>Official Catalogue &bull; GBP (£) Pricing</span>
+            <span>Official Catalogue &bull; USD ($) Pricing</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight">
             Curated British Modular Residences
@@ -109,8 +109,8 @@ export function ProductCatalogue({ selectedCategory, onSelectCategory }) {
                 className="py-2.5 px-3.5 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-700 cursor-pointer shadow-sm"
               >
                 <option value="newest">Newest Releases</option>
-                <option value="price_asc">Price: Low to High (£)</option>
-                <option value="price_desc">Price: High to Low (£)</option>
+                <option value="price_asc">Price: Low to High ($)</option>
+                <option value="price_desc">Price: High to Low ($)</option>
                 <option value="name_asc">Model Name (A-Z)</option>
               </select>
             </div>
@@ -243,11 +243,11 @@ export function ProductCatalogue({ selectedCategory, onSelectCategory }) {
                       </p>
                     </div>
 
-                    {/* Price in GBP (£) and View Product button */}
+                    {/* Price in USD ($) and View Product button */}
                     <div className="pt-6 mt-4 border-t border-slate-100 flex items-end justify-between">
                       <div>
                         <span className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold block">
-                          Official Price (GBP)
+                          Official Price (USD)
                         </span>
                         <div className="flex items-baseline space-x-2">
                           <span className="font-serif text-2xl font-bold text-slate-900">

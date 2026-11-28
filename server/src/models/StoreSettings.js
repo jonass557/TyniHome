@@ -25,12 +25,12 @@ const storeSettingsSchema = new mongoose.Schema(
     // Currency Settings (strictly GBP)
     currencyCode: {
       type: String,
-      default: 'GBP',
+      default: 'USD',
       immutable: true, // Fixed to GBP
     },
     currencySymbol: {
       type: String,
-      default: '£',
+      default: '$',
       immutable: true, // Fixed to £
     },
 
@@ -59,7 +59,7 @@ const storeSettingsSchema = new mongoose.Schema(
     },
     standardDeliveryFee: {
       type: Number,
-      default: 250, // Delivery fee in GBP (£)
+      default: 250, // Delivery fee in USD ($)
       min: 0,
     },
 

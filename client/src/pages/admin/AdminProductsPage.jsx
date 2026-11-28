@@ -237,7 +237,7 @@ export function AdminProductsPage() {
   const handleFormSubmit = (e) => {
     e.preventDefault();
     if (!name.trim() || !shortDescription.trim() || !description.trim() || !price || !category) {
-      setFormError('Please fill in product name, descriptions, category, and price in GBP (£)');
+      setFormError('Please fill in product name, descriptions, category, and price in USD ($)');
       return;
     }
 
@@ -273,7 +273,7 @@ export function AdminProductsPage() {
             Product Management
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Create, edit, price in GBP (£), and manage availability of British modular dwellings.
+            Create, edit, price in USD ($), and manage availability of British modular dwellings.
           </p>
         </div>
 
@@ -347,7 +347,7 @@ export function AdminProductsPage() {
                   <th className="py-3.5 px-4">Preview</th>
                   <th className="py-3.5 px-4">Model Name</th>
                   <th className="py-3.5 px-4">Category</th>
-                  <th className="py-3.5 px-4">Price in GBP (£)</th>
+                  <th className="py-3.5 px-4">Price in USD ($)</th>
                   <th className="py-3.5 px-4">Availability</th>
                   <th className="py-3.5 px-4">Stock</th>
                   <th className="py-3.5 px-4">Status</th>
@@ -530,10 +530,10 @@ export function AdminProductsPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Regular Price in GBP (£) <span className="text-rose-500">*</span>
+                    Regular Price in USD ($) <span className="text-rose-500">*</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold">£</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
                     <input
                       type="number"
                       step="1"
@@ -549,10 +549,10 @@ export function AdminProductsPage() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    Promotional Price in GBP (£) (Optional)
+                    Promotional Price in USD ($) (Optional)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold">£</span>
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 font-bold">$</span>
                     <input
                       type="number"
                       step="1"

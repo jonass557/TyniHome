@@ -226,11 +226,14 @@ export function AdminStoreSettingsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">WhatsApp Hotline (+44...)</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                WhatsApp Number (with country code)
+              </label>
               <input
                 type="text"
                 value={whatsappNumber}
                 onChange={(e) => setWhatsappNumber(e.target.value)}
+                placeholder="e.g. +1 555 123 4567 or +237 6..."
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs"
               />
             </div>

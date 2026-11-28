@@ -43,7 +43,7 @@ async function startServer() {
       console.log(` TinyHome E-Commerce Order System Backend Running`);
       console.log(` Port: ${PORT}`);
       console.log(` Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(` Official Currency: British Pound Sterling (£ GBP)`);
+      console.log(` Official Currency: US Dollar ($ USD)`);
       console.log(` Health check: http://localhost:${PORT}/api/health`);
       console.log(` Storefront: http://localhost:5173`);
       console.log(` Admin Portal: http://localhost:5173/admin/login`);

@@ -5,11 +5,11 @@ import { generateOrderReference } from '../src/utils/orderRef.js';
 console.log('[Test] Running Financial & Currency Unit Tests...');
 
 // 1. Currency Formatting
-assert.strictEqual(formatGBP(1000), '£1,000.00');
-assert.strictEqual(formatGBP(48500), '£48,500.00');
-assert.strictEqual(formatGBP(0), '£0.00');
-assert.strictEqual(formatGBP('250.5'), '£250.50');
-console.log('✓ Currency formatting (£ GBP) passed.');
+assert.strictEqual(formatGBP(1000), '$1,000.00');
+assert.strictEqual(formatGBP(48500), '$48,500.00');
+assert.strictEqual(formatGBP(0), '$0.00');
+assert.strictEqual(formatGBP('250.5'), '$250.50');
+console.log('✓ Currency formatting ($ USD) passed.');
 
 // 2. Round to Pence
 assert.strictEqual(roundToPence(1000.004), 1000.00);

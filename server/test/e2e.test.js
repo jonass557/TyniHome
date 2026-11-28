@@ -14,7 +14,7 @@ async function runVerification() {
   const settingsData = await settingsRes.json();
   const settings = settingsData.data;
   console.log('2. Store Settings Check:');
-  console.log(`   - Currency: ${settings.currencySymbol} (${settings.currencyCode}) -> ${settings.currencyCode === 'GBP' ? 'PASS' : 'FAIL'}`);
+  console.log(`   - Currency: ${settings.currencySymbol} (${settings.currencyCode}) -> ${settings.currencyCode === 'USD' ? 'PASS' : 'FAIL'}`);
   console.log(`   - Default Deposit %: ${settings.defaultDepositPercentage}% -> ${settings.defaultDepositPercentage === 65 ? 'PASS' : 'FAIL'}`);
   console.log(`   - Partial Payment Allowed: ${settings.allowPartialPayment} -> ${settings.allowPartialPayment ? 'PASS' : 'FAIL'}`);
 
@@ -24,7 +24,7 @@ async function runVerification() {
   console.log('3. Products Check:');
   console.log(`   - Total Published Products: ${productsData.data.length}`);
   const sampleProduct = productsData.data[0];
-  console.log(`   - Sample Product: "${sampleProduct.name}" at £${sampleProduct.price}`);
+  console.log(`   - Sample Product: "${sampleProduct.name}" at $${sampleProduct.price}`);
 
   // 4. Testimonials Check (Curated, admin only)
   const reviewsRes = await fetch(`${BASE_URL}/testimonials/public`);
@@ -62,9 +62,9 @@ async function runVerification() {
   }
   const createdOrder = submitData.data;
   console.log(`   - Order Ref Generated: ${createdOrder.orderReference}`);
-  console.log(`   - Total Amount: £${createdOrder.totalAmount}`);
-  console.log(`   - Expected Deposit (65%): £${createdOrder.expectedInitialPayment}`);
-  console.log(`   - Remaining Balance: £${createdOrder.expectedRemainingBalance}`);
+  console.log(`   - Total Amount: $${createdOrder.totalAmount}`);
+  console.log(`   - Expected Deposit (65%): $${createdOrder.expectedInitialPayment}`);
+  console.log(`   - Remaining Balance: $${createdOrder.expectedRemainingBalance}`);
   console.log(`   - Status: ${createdOrder.status}`);
 
   // 6. Track Order (Without Account)
@@ -130,8 +130,8 @@ async function runVerification() {
     process.exit(1);
   }
   const updatedOrder = payData.data.order;
-  console.log(`   - Actual Confirmed Paid: £${updatedOrder.actualPaidAmount}`);
-  console.log(`   - Updated Outstanding Balance: £${updatedOrder.actualRemainingBalance}`);
+  console.log(`   - Actual Confirmed Paid: $${updatedOrder.actualPaidAmount}`);
+  console.log(`   - Updated Outstanding Balance: $${updatedOrder.actualRemainingBalance}`);
   console.log(`   - Status Automatically Updated to: ${updatedOrder.status}`);
 
   // 10. Update Status to 'Preparing Order'
@@ -160,8 +160,8 @@ async function runVerification() {
     }
   });
   const analyticsData = await analyticsRes.json();
-  console.log(`   - Total Received Revenue: £${analyticsData.financials.totalCollected}`);
-  console.log(`   - Total Outstanding Balance: £${analyticsData.financials.totalOutstanding}`);
+  console.log(`   - Total Received Revenue: $${analyticsData.financials.totalCollected}`);
+  console.log(`   - Total Outstanding Balance: $${analyticsData.financials.totalOutstanding}`);
   console.log(`   - Total Orders: ${analyticsData.counts.totalOrders}`);
 
   console.log('--- ALL BACKEND VERIFICATIONS COMPLETED SUCCESSFULLY ---');
