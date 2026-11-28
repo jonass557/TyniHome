@@ -39,9 +39,17 @@ export function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Store Logo & Brand */}
             <Link to="/" className="flex items-center space-x-3 group">
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-900 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-700/20 group-hover:scale-105 transition-transform">
-                <span className="font-serif font-bold text-xl tracking-tight">T</span>
-              </div>
+              {settings.storeLogo ? (
+                <img
+                  src={settings.storeLogo}
+                  alt={settings.storeName || 'Store Logo'}
+                  className="w-11 h-11 rounded-xl object-cover border border-slate-200 shadow-md shadow-brand-700/15 group-hover:scale-105 transition-transform bg-white"
+                />
+              ) : (
+                <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-brand-900 to-brand-700 flex items-center justify-center text-white shadow-md shadow-brand-700/20 group-hover:scale-105 transition-transform">
+                  <span className="font-serif font-bold text-xl tracking-tight">T</span>
+                </div>
+              )}
               <div className="flex flex-col">
                 <span className="font-serif font-bold text-xl sm:text-2xl text-slate-900 tracking-tight leading-none group-hover:text-brand-800 transition-colors">
                   {settings.storeName || 'TinyHome Living'}

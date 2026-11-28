@@ -112,24 +112,37 @@ export function AdminProductsPage() {
   };
 
   const handleFileUpload = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const formData = new FormData();
-    formData.append('image', file);
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
 
     try {
       setUploadingImage(true);
-      const res = await api.post('/uploads/single', formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      });
-      if (res.data.success && res.data.url) {
-        setImages((prev) => [...prev, res.data.url]);
+      if (files.length === 1) {
+        const formData = new FormData();
+        formData.append('image', files[0]);
+        const res = await api.post('/uploads/single', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        if (res.data.success && res.data.url) {
+          setImages((prev) => [...prev, res.data.url]);
+        }
+      } else {
+        const formData = new FormData();
+        files.slice(0, 10).forEach((file) => {
+          formData.append('images', file);
+        });
+        const res = await api.post('/uploads/multiple', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' },
+        });
+        if (res.data.success && Array.isArray(res.data.urls)) {
+          setImages((prev) => [...prev, ...res.data.urls]);
+        }
       }
     } catch (err) {
       alert('Upload failed: ' + (err.response?.data?.message || err.message));
     } finally {
       setUploadingImage(false);
+      e.target.value = '';
     }
   };
 
@@ -604,10 +617,11 @@ export function AdminProductsPage() {
                 <div className="flex items-center space-x-3">
                   <label className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer inline-flex items-center space-x-2 border border-slate-200">
                     <UploadCloud className="w-4 h-4 text-brand-700" />
-                    <span>{uploadingImage ? 'Uploading Image...' : 'Upload Image File'}</span>
+                    <span>{uploadingImage ? 'Uploading Images...' : 'Upload Image(s) (Multiple)'}</span>
                     <input
                       type="file"
                       accept="image/*"
+                      multiple
                       onChange={handleFileUpload}
                       className="hidden"
                       disabled={uploadingImage}

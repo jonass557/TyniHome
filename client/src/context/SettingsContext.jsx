@@ -41,6 +41,19 @@ export function SettingsProvider({ children }) {
     fetchSettings();
   }, []);
 
+  // Dynamically update browser tab favicon when storeFavicon or storeLogo changes
+  useEffect(() => {
+    const iconUrl = settings?.storeFavicon || settings?.storeLogo;
+    if (!iconUrl) return;
+    let link = document.querySelector("link[rel~='icon']");
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = iconUrl;
+  }, [settings?.storeFavicon, settings?.storeLogo]);
+
   return (
     <SettingsContext.Provider value={{ settings, loading, refetchSettings: fetchSettings }}>
       {children}

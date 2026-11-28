@@ -17,6 +17,10 @@ const storeSettingsSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    storeFavicon: {
+      type: String,
+      default: '',
+    },
     brandPrimaryColor: {
       type: String,
       default: '#0f766e', // Elegant deep emerald / teal

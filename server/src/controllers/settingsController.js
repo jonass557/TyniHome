@@ -147,6 +147,7 @@ export async function updateGeneralSettings(req, res, next) {
       storeName,
       storeTagline,
       storeLogo,
+      storeFavicon,
       brandPrimaryColor,
       contactEmail,
       phoneNumber,
@@ -166,6 +167,7 @@ export async function updateGeneralSettings(req, res, next) {
     if (storeName) settings.storeName = storeName.trim();
     if (storeTagline !== undefined) settings.storeTagline = storeTagline.trim();
     if (storeLogo !== undefined) settings.storeLogo = storeLogo.trim();
+    if (storeFavicon !== undefined) settings.storeFavicon = storeFavicon.trim();
     if (brandPrimaryColor) settings.brandPrimaryColor = brandPrimaryColor.trim();
     if (contactEmail) settings.contactEmail = contactEmail.trim();
     if (phoneNumber !== undefined) settings.phoneNumber = phoneNumber.trim();
