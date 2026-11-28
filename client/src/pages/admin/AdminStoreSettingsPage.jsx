@@ -239,7 +239,7 @@ export function AdminStoreSettingsPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">Mayfair Studio Address</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">United States Studio Address</label>
               <input
                 type="text"
                 value={storeAddress}

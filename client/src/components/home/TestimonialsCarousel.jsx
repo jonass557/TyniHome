@@ -67,7 +67,7 @@ export function TestimonialsCarousel() {
             Client Experiences & Architecture Reviews
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Read verified reviews from clients across England and Scotland who commissioned bespoke modular dwellings.
+            Read verified reviews from clients across the United States who commissioned bespoke modular dwellings.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export function TestimonialsCarousel() {
                     <h4 className="font-semibold text-slate-900 text-base">
                       {current.customerName}
                     </h4>
-                    <p className="text-slate-500">{current.customerLocation || 'United Kingdom'}</p>
+                    <p className="text-slate-500">{current.customerLocation || 'United States'}</p>
                   </div>
                   <div className="mt-2 sm:mt-0 text-slate-400">
                     Published: {new Date(current.publicationDate || current.createdAt).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}

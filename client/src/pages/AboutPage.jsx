@@ -12,13 +12,13 @@ export function AboutPage() {
         <div className="text-center max-w-2xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold uppercase tracking-wider">
             <Building2 className="w-3.5 h-3.5" />
-            <span>British Architectural Heritage</span>
+            <span>United States Architectural Heritage</span>
           </div>
           <h1 className="font-serif text-4xl sm:text-5xl font-bold text-slate-900 tracking-tight">
             About {settings.storeName || 'TinyHome Luxury Living'}
           </h1>
           <p className="text-slate-600 text-base leading-relaxed">
-            {settings.storeTagline || 'Pioneering architect-led sustainable living throughout the United Kingdom.'}
+            {settings.storeTagline || 'Pioneering architect-led sustainable living throughout the United States.'}
           </p>
         </div>
 
@@ -30,7 +30,7 @@ export function AboutPage() {
           <div className="text-slate-700 leading-relaxed space-y-4 font-light text-sm sm:text-base">
             <p>
               {settings.aboutUs ||
-                'TinyHome Luxury Living was founded by British architects determined to combine passive-house thermal standards with bespoke, transportable elegance. Every structure is prefabricated offsite in Wiltshire to eliminate weather delays and reduce environmental waste.'}
+                'TinyHome Luxury Living was founded by United States architects determined to combine passive-house thermal standards with bespoke, transportable elegance. Every structure is prefabricated offsite in Wiltshire to eliminate weather delays and reduce environmental waste.'}
             </p>
             <p>
               Unlike mass modular suppliers, each dwelling is tailored specifically to your site coordinates. We handle contour surveys, crane transport permissions, and foundations, delivering a turnkey sanctuary ready for immediate habitation.
@@ -46,7 +46,7 @@ export function AboutPage() {
             </div>
             <h3 className="font-serif text-lg font-bold text-slate-900">Precision Offsite Fabrication</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Crafted in temperature-controlled British workshops utilizing aerospace insulation and CNC-cut timber frames.
+              Crafted in temperature-controlled United States workshops utilizing aerospace insulation and CNC-cut timber frames.
             </p>
           </div>
 

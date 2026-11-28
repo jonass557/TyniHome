@@ -10,15 +10,17 @@ export function SettingsProvider({ children }) {
     brandPrimaryColor: '#0f766e',
     currencyCode: 'USD',
     currencySymbol: '$',
-    fullPaymentPercentage: 100,
+    option1Percentage: 10,
+    option2Percentage: 15,
     defaultDepositPercentage: 65,
+    fullPaymentPercentage: 100,
     allowPartialPayment: true,
     requireFullPaymentOnly: false,
     standardDeliveryFee: 250,
     phoneNumber: '+44 20 7946 0912',
     whatsappNumber: '+447946091200',
     contactEmail: 'contact@tinyhome.co.uk',
-    storeAddress: 'Mayfair Architecture Studio, 14 Hanover Square, London, W1S 1HP, United Kingdom',
+    storeAddress: 'United States Architecture Studio, 350 Fifth Avenue, New York, NY 10118, United States',
   });
   const [loading, setLoading] = useState(true);
 

@@ -32,7 +32,7 @@ export function ContactPage() {
         <div className="text-center max-w-xl mx-auto space-y-3">
           <div className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-xs font-semibold uppercase tracking-wider">
             <Mail className="w-3.5 h-3.5" />
-            <span>London Studio Concierge</span>
+            <span>United States Studio Concierge</span>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
             Schedule a Consultation
@@ -48,7 +48,7 @@ export function ContactPage() {
             <div>
               <h3 className="font-serif text-2xl font-bold text-white mb-2">Concierge Studio</h3>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Our Mayfair studio is available Monday through Friday for private appointments and material sample viewings.
+                Our United States studio is available Monday through Friday for private appointments and material sample viewings.
               </p>
             </div>
 
@@ -58,8 +58,8 @@ export function ContactPage() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-white text-xs uppercase tracking-wider text-slate-400">Mayfair Address</h4>
-                  <p className="text-slate-200 mt-1 text-sm">{settings.storeAddress || '14 Hanover Square, London, W1S 1HP'}</p>
+                  <h4 className="font-semibold text-white text-xs uppercase tracking-wider text-slate-400">United States Address</h4>
+                  <p className="text-slate-200 mt-1 text-sm">{settings.storeAddress || '350 Fifth Avenue, New York, NY 10118'}</p>
                 </div>
               </div>
 

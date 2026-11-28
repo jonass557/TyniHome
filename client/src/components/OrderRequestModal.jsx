@@ -18,7 +18,7 @@ const orderFormSchema = z.object({
   deliveryAddress: z.string().min(5, 'Detailed delivery address is required'),
   additionalComments: z.string().optional(),
   quantity: z.number().min(1, 'Quantity must be at least 1').default(1),
-  paymentPreference: z.enum(['partial_deposit', 'full_payment']),
+  paymentPreference: z.enum(['option_1', 'option_2', 'option_3', 'option_4']),
 });
 
 export function OrderRequestModal({ isOpen, onClose, product }) {
@@ -35,8 +35,10 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
 
   // Retrieve dynamic settings from MongoDB
   const allowPartial = settings.allowPartialPayment && !settings.requireFullPaymentOnly;
-  const configuredFullPct = settings.fullPaymentPercentage || 100;
-  const configuredDepositPct = settings.defaultDepositPercentage || 65;
+  const opt1Pct = settings.option1Percentage ?? 10;
+  const opt2Pct = settings.option2Percentage ?? 15;
+  const opt3Pct = settings.defaultDepositPercentage ?? 65;
+  const opt4Pct = settings.fullPaymentPercentage ?? 100;
   const standardDeliveryFee = settings.standardDeliveryFee || 0;
 
   const {
@@ -51,13 +53,13 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
       fullName: '',
       phoneNumber: '',
       email: '',
-      country: 'United Kingdom',
+      country: 'United States',
       city: '',
       neighborhood: '',
       deliveryAddress: '',
       additionalComments: '',
       quantity: 1,
-      paymentPreference: allowPartial ? 'partial_deposit' : 'full_payment',
+      paymentPreference: allowPartial ? 'option_3' : 'option_4',
     },
   });
 
@@ -66,37 +68,28 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
 
   useEffect(() => {
     if (isOpen) {
-      setValue('paymentPreference', allowPartial ? 'partial_deposit' : 'full_payment');
+      setValue('paymentPreference', allowPartial ? 'option_3' : 'option_4');
     }
   }, [isOpen, allowPartial, setValue]);
 
   // Real-time calculation using dynamic settings from MongoDB
-  const financials = calculateFinancials({
-    unitPrice: effectivePrice,
-    quantity: currentQty,
-    deliveryFee: standardDeliveryFee,
-    depositPercentage: configuredDepositPct,
-    fullPaymentPercentage: configuredFullPct,
-    paymentPreference: allowPartial ? currentPreference : 'full_payment',
-  });
+  const buildCalc = (pref) =>
+    calculateFinancials({
+      unitPrice: effectivePrice,
+      quantity: currentQty,
+      deliveryFee: standardDeliveryFee,
+      option1Percentage: opt1Pct,
+      option2Percentage: opt2Pct,
+      depositPercentage: opt3Pct,
+      fullPaymentPercentage: opt4Pct,
+      paymentPreference: pref,
+    });
 
-  const option1Financials = calculateFinancials({
-    unitPrice: effectivePrice,
-    quantity: currentQty,
-    deliveryFee: standardDeliveryFee,
-    depositPercentage: configuredDepositPct,
-    fullPaymentPercentage: configuredFullPct,
-    paymentPreference: 'full_payment',
-  });
-
-  const option2Financials = calculateFinancials({
-    unitPrice: effectivePrice,
-    quantity: currentQty,
-    deliveryFee: standardDeliveryFee,
-    depositPercentage: configuredDepositPct,
-    fullPaymentPercentage: configuredFullPct,
-    paymentPreference: 'partial_deposit',
-  });
+  const financials = buildCalc(allowPartial ? currentPreference : 'option_4');
+  const option1Financials = buildCalc('option_1');
+  const option2Financials = buildCalc('option_2');
+  const option3Financials = buildCalc('option_3');
+  const option4Financials = buildCalc('option_4');
 
   if (!isOpen || !product) return null;
 
@@ -118,7 +111,7 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
           deliveryAddress: values.deliveryAddress,
           additionalComments: values.additionalComments,
         },
-        paymentPreference: allowPartial ? values.paymentPreference : 'full_payment',
+        paymentPreference: allowPartial ? values.paymentPreference : 'option_4',
       };
 
       const res = await api.post('/orders/submit', payload);
@@ -247,7 +240,7 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
                 <input
                   type="text"
                   {...register('country')}
-                  placeholder="e.g. United Kingdom"
+                  placeholder="e.g. United States"
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-brand-700 focus:outline-none"
                 />
                 {errors.country && (
@@ -391,81 +384,147 @@ export function OrderRequestModal({ isOpen, onClose, product }) {
               Select how you intend to settle this invoice with our concierge via structured BACS transfer.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Option 2: Partial Deposit */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {allowPartial ? (
-                <label
-                  className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
-                    currentPreference === 'partial_deposit'
-                      ? 'border-brand-700 bg-brand-50/50 shadow-sm'
-                      : 'border-slate-200 hover:border-slate-300 bg-white'
-                  }`}
-                >
-                  <div className="flex items-start justify-between">
+                <>
+                  {/* Option 1: 10% */}
+                  <label
+                    className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
+                      currentPreference === 'option_1'
+                        ? 'border-brand-700 bg-brand-50/50 shadow-sm'
+                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                    }`}
+                  >
                     <div>
                       <div className="flex items-center space-x-2">
                         <input
                           type="radio"
-                          value="partial_deposit"
+                          value="option_1"
                           {...register('paymentPreference')}
                           className="w-4 h-4 text-brand-700 focus:ring-brand-700"
                         />
                         <span className="font-semibold text-sm text-slate-900">
-                          Option 2: Partial Deposit ({configuredDepositPct}%)
+                          Option 1: {opt1Pct}% Deposit
                         </span>
                       </div>
                       <p className="text-xs text-slate-500 mt-1 pl-6">
-                        Pay {configuredDepositPct}% upfront upon production queue confirmation. Balance due prior to site delivery.
+                        Pay {opt1Pct}% upfront to reserve your build slot.
                       </p>
                     </div>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-slate-200/60 pl-6 text-xs space-y-1">
-                    <p className="text-slate-600">
-                      Expected Initial Deposit: <strong className="text-emerald-700 font-bold">{formatGBP(option2Financials.expectedInitialPayment)}</strong>
-                    </p>
-                    <p className="text-slate-500">
-                      Remaining Balance: <strong className="text-slate-800">{formatGBP(option2Financials.expectedRemainingBalance)}</strong>
-                    </p>
-                  </div>
-                </label>
+                    <div className="mt-3 pt-2.5 border-t border-slate-200/60 pl-6 text-xs space-y-1">
+                      <p className="text-slate-600">
+                        Initial Payment: <strong className="text-emerald-700 font-bold">{formatGBP(option1Financials.expectedInitialPayment)}</strong>
+                      </p>
+                      <p className="text-slate-500">
+                        Remaining Balance: <strong className="text-slate-800">{formatGBP(option1Financials.expectedRemainingBalance)}</strong>
+                      </p>
+                    </div>
+                  </label>
+
+                  {/* Option 2: 15% */}
+                  <label
+                    className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
+                      currentPreference === 'option_2'
+                        ? 'border-brand-700 bg-brand-50/50 shadow-sm'
+                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          value="option_2"
+                          {...register('paymentPreference')}
+                          className="w-4 h-4 text-brand-700 focus:ring-brand-700"
+                        />
+                        <span className="font-semibold text-sm text-slate-900">
+                          Option 2: {opt2Pct}% Deposit
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1 pl-6">
+                        Pay {opt2Pct}% upfront upon production confirmation.
+                      </p>
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-slate-200/60 pl-6 text-xs space-y-1">
+                      <p className="text-slate-600">
+                        Initial Payment: <strong className="text-emerald-700 font-bold">{formatGBP(option2Financials.expectedInitialPayment)}</strong>
+                      </p>
+                      <p className="text-slate-500">
+                        Remaining Balance: <strong className="text-slate-800">{formatGBP(option2Financials.expectedRemainingBalance)}</strong>
+                      </p>
+                    </div>
+                  </label>
+
+                  {/* Option 3: 65% */}
+                  <label
+                    className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
+                      currentPreference === 'option_3'
+                        ? 'border-brand-700 bg-brand-50/50 shadow-sm'
+                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="radio"
+                          value="option_3"
+                          {...register('paymentPreference')}
+                          className="w-4 h-4 text-brand-700 focus:ring-brand-700"
+                        />
+                        <span className="font-semibold text-sm text-slate-900">
+                          Option 3: {opt3Pct}% Deposit
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1 pl-6">
+                        Pay {opt3Pct}% upfront; remaining balance due prior to delivery.
+                      </p>
+                    </div>
+                    <div className="mt-3 pt-2.5 border-t border-slate-200/60 pl-6 text-xs space-y-1">
+                      <p className="text-slate-600">
+                        Initial Payment: <strong className="text-emerald-700 font-bold">{formatGBP(option3Financials.expectedInitialPayment)}</strong>
+                      </p>
+                      <p className="text-slate-500">
+                        Remaining Balance: <strong className="text-slate-800">{formatGBP(option3Financials.expectedRemainingBalance)}</strong>
+                      </p>
+                    </div>
+                  </label>
+                </>
               ) : (
                 <div className="p-4 rounded-2xl border border-slate-200 bg-slate-100/60 text-slate-400 text-xs">
-                  Partial payment option currently disabled by store administration.
+                  Partial deposit options currently disabled by store administration.
                 </div>
               )}
 
-              {/* Option 1: Full Payment */}
+              {/* Option 4: 100% */}
               <label
                 className={`relative p-4 rounded-2xl border-2 cursor-pointer transition-all flex flex-col justify-between ${
-                  currentPreference === 'full_payment'
+                  currentPreference === 'option_4'
                     ? 'border-brand-700 bg-brand-50/50 shadow-sm'
                     : 'border-slate-200 hover:border-slate-300 bg-white'
                 }`}
               >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <div className="flex items-center space-x-2">
-                      <input
-                        type="radio"
-                        value="full_payment"
-                        {...register('paymentPreference')}
-                        className="w-4 h-4 text-brand-700 focus:ring-brand-700"
-                      />
-                      <span className="font-semibold text-sm text-slate-900">
-                        Option 1: Full Payment ({configuredFullPct}%)
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-500 mt-1 pl-6">
-                      Settle {configuredFullPct}% of order value at invoice generation for prioritized queue scheduling.
-                    </p>
+                <div>
+                  <div className="flex items-center space-x-2">
+                    <input
+                      type="radio"
+                      value="option_4"
+                      {...register('paymentPreference')}
+                      className="w-4 h-4 text-brand-700 focus:ring-brand-700"
+                    />
+                    <span className="font-semibold text-sm text-slate-900">
+                      Option 4: {opt4Pct}% Full Payment
+                    </span>
                   </div>
+                  <p className="text-xs text-slate-500 mt-1 pl-6">
+                    Settle {opt4Pct}% of order value for prioritized queue scheduling.
+                  </p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-slate-200/60 pl-6 text-xs space-y-1">
+                <div className="mt-3 pt-2.5 border-t border-slate-200/60 pl-6 text-xs space-y-1">
                   <p className="text-slate-600">
-                    Expected Initial Payment: <strong className="text-brand-800 font-bold">{formatGBP(option1Financials.expectedInitialPayment)}</strong>
+                    Initial Payment: <strong className="text-brand-800 font-bold">{formatGBP(option4Financials.expectedInitialPayment)}</strong>
                   </p>
                   <p className="text-slate-500">
-                    Remaining Balance: <strong className="text-slate-800">{formatGBP(option1Financials.expectedRemainingBalance)}</strong>
+                    Remaining Balance: <strong className="text-slate-800">{formatGBP(option4Financials.expectedRemainingBalance)}</strong>
                   </p>
                 </div>
               </label>

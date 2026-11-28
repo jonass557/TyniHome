@@ -18,7 +18,7 @@ const customerSnapshotSchema = new mongoose.Schema(
     fullName: { type: String, required: true },
     phoneNumber: { type: String, required: true },
     email: { type: String, required: true },
-    country: { type: String, required: true, default: 'United Kingdom' },
+    country: { type: String, required: true, default: 'United States' },
     city: { type: String, required: true },
     neighborhood: { type: String, required: true },
     deliveryAddress: { type: String, required: true },
@@ -119,9 +119,9 @@ const orderSchema = new mongoose.Schema(
     // Customer Payment Preference snapshot
     paymentPreference: {
       type: String,
-      enum: ['full_payment', 'partial_deposit'],
+      enum: ['option_1', 'option_2', 'option_3', 'option_4', 'full_payment', 'partial_deposit'],
       required: true,
-      default: 'partial_deposit',
+      default: 'option_3',
     },
     depositPercentage: {
       type: Number,

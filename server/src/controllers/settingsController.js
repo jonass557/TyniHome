@@ -22,7 +22,7 @@ export async function getStoreSettings(req, res, next) {
         contactEmail: 'hello@tinyhome.co.uk',
         phoneNumber: '+44 20 7946 0912',
         whatsappNumber: '+447946091200',
-        storeAddress: 'Mayfair Architecture Studio, 14 Hanover Square, London, W1S 1HP, United Kingdom',
+        storeAddress: 'United States Architecture Studio, 350 Fifth Avenue, New York, NY 10118, United States',
       });
     }
 
@@ -35,6 +35,8 @@ export async function getStoreSettings(req, res, next) {
 export async function updateFinancialSettings(req, res, next) {
   try {
     const {
+      option1Percentage,
+      option2Percentage,
       fullPaymentPercentage,
       defaultDepositPercentage,
       allowPartialPayment,
@@ -49,15 +51,37 @@ export async function updateFinancialSettings(req, res, next) {
       settings = new StoreSettings();
     }
 
-    if (fullPaymentPercentage !== undefined) {
-      const pct1 = parseFloat(fullPaymentPercentage);
+    if (option1Percentage !== undefined) {
+      const pct1 = parseFloat(option1Percentage);
       if (isNaN(pct1) || pct1 < 1 || pct1 > 100) {
         return res.status(400).json({
           success: false,
           message: 'Option 1 percentage must be between 1% and 100%',
         });
       }
-      settings.fullPaymentPercentage = pct1;
+      settings.option1Percentage = pct1;
+    }
+
+    if (option2Percentage !== undefined) {
+      const pct2 = parseFloat(option2Percentage);
+      if (isNaN(pct2) || pct2 < 1 || pct2 > 100) {
+        return res.status(400).json({
+          success: false,
+          message: 'Option 2 percentage must be between 1% and 100%',
+        });
+      }
+      settings.option2Percentage = pct2;
+    }
+
+    if (fullPaymentPercentage !== undefined) {
+      const pct4 = parseFloat(fullPaymentPercentage);
+      if (isNaN(pct4) || pct4 < 1 || pct4 > 100) {
+        return res.status(400).json({
+          success: false,
+          message: 'Option 4 percentage must be between 1% and 100%',
+        });
+      }
+      settings.fullPaymentPercentage = pct4;
     }
 
     if (defaultDepositPercentage !== undefined) {

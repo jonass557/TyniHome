@@ -9,7 +9,7 @@ export function AdminTestimonialsPage() {
   const [editingTestimonial, setEditingTestimonial] = useState(null);
 
   const [customerName, setCustomerName] = useState('');
-  const [customerLocation, setCustomerLocation] = useState('London, UK');
+  const [customerLocation, setCustomerLocation] = useState('New York, USA');
   const [customerRole, setCustomerRole] = useState('Verified Client');
   const [customerPhoto, setCustomerPhoto] = useState('');
   const [reviewText, setReviewText] = useState('');
@@ -32,7 +32,7 @@ export function AdminTestimonialsPage() {
   const openCreateModal = () => {
     setEditingTestimonial(null);
     setCustomerName('');
-    setCustomerLocation('London, United Kingdom');
+    setCustomerLocation('New York, United States');
     setCustomerRole('Verified Buyer');
     setCustomerPhoto('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80');
     setReviewText('');
@@ -284,7 +284,7 @@ export function AdminTestimonialsPage() {
                     type="text"
                     value={customerLocation}
                     onChange={(e) => setCustomerLocation(e.target.value)}
-                    placeholder="e.g. Kensington, London"
+                    placeholder="e.g. Kensington, New York"
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs"
                   />
                 </div>

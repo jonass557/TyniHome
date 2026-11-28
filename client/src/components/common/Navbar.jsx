@@ -47,7 +47,7 @@ export function Navbar() {
                   {settings.storeName || 'TinyHome Living'}
                 </span>
                 <span className="text-[10px] uppercase tracking-widest text-brand-700 font-semibold mt-1">
-                  British Modular Architecture
+                  United States Modular Architecture
                 </span>
               </div>
             </Link>

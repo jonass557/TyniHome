@@ -32,7 +32,7 @@ export async function createTestimonial(req, res, next) {
 
     const testimonial = await Review.create({
       customerName,
-      customerLocation: customerLocation || 'United Kingdom',
+      customerLocation: customerLocation || 'United States',
       customerRole: customerRole || 'Verified Client',
       customerPhoto: customerPhoto || '',
       reviewText,

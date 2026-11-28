@@ -45,7 +45,7 @@ export function CategoriesSection({ onSelectCategory, selectedCategory }) {
             </h2>
           </div>
           <p className="mt-3 md:mt-0 text-sm text-slate-600 max-w-md">
-            Click any collection below to filter our available catalog of British-manufactured dwellings.
+            Click any collection below to filter our available catalog of United States-manufactured dwellings.
           </p>
         </div>
 

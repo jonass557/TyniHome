@@ -23,7 +23,7 @@ export async function seedDatabase(force = false) {
     }
   }
 
-  console.log('[Seed] Initializing database with British Modular E-Commerce dataset...');
+  console.log('[Seed] Initializing database with United States Modular E-Commerce dataset...');
 
   // Clear existing collections if force
   if (force) {
@@ -69,14 +69,14 @@ export async function seedDatabase(force = false) {
     contactEmail: 'contact@tinyhome.co.uk',
     phoneNumber: '+44 20 7946 0912',
     whatsappNumber: '+447946091200',
-    storeAddress: 'Mayfair Architecture Studio, 14 Hanover Square, London, W1S 1HP, United Kingdom',
+    storeAddress: 'United States Architecture Studio, 350 Fifth Avenue, New York, NY 10118, United States',
     socialLinks: {
       instagram: 'https://instagram.com/tinyhome',
       facebook: 'https://facebook.com/tinyhome',
       twitter: 'https://twitter.com/tinyhome',
       linkedin: 'https://linkedin.com/company/tinyhome',
     },
-    aboutUs: 'TinyHome Luxury Living is the United Kingdom’s premier designer and manufacturer of precision-engineered modular homes, luxury garden retreats, and off-grid eco-cabins. Each unit is constructed in the UK using sustainable European larch, aerospace-grade insulation, and smart environmental controls.',
+    aboutUs: 'TinyHome Luxury Living is the United States’s premier designer and manufacturer of precision-engineered modular homes, luxury garden retreats, and off-grid eco-cabins. Each unit is constructed in the UK using sustainable European larch, aerospace-grade insulation, and smart environmental controls.',
     termsAndConditions: 'All orders submitted through this website represent reservations and order requests. No automated payment is processed online. Our concierge will contact you within 24 hours to review site suitability, schedule a technical consultation, and provide formal payment instructions.',
     privacyPolicy: 'We value your privacy. Your information is retained solely to coordinate order requests, delivery surveys, and manufacture agreements.',
   });
@@ -128,7 +128,7 @@ export async function seedDatabase(force = false) {
       name: 'The Kensington Villa Pod',
       slug: 'the-kensington-villa-pod',
       shortDescription: 'Flagship 32ft luxury modular home featuring mezzanine master bedroom and panoramic glazing.',
-      description: 'The Kensington Villa Pod redefines contemporary British modular architecture. Handcrafted in our Wiltshire workshop, it features a steel-reinforced chassis, charred Siberian larch exterior cladding, double-glazed Schuco aluminium curtain walls, and an integrated smart home temperature system. The open-plan interior accommodates a bespoke kitchen with quartz worktops, luxury shower room with rainfall head, and a king-sized mezzanine sleeping deck.',
+      description: 'The Kensington Villa Pod redefines contemporary United States modular architecture. Handcrafted in our Wiltshire workshop, it features a steel-reinforced chassis, charred Siberian larch exterior cladding, double-glazed Schuco aluminium curtain walls, and an integrated smart home temperature system. The open-plan interior accommodates a bespoke kitchen with quartz worktops, luxury shower room with rainfall head, and a king-sized mezzanine sleeping deck.',
       price: 48500,
       promotionalPrice: 44950,
       category: catMap['bespoke-tiny-homes'],
@@ -153,10 +153,10 @@ export async function seedDatabase(force = false) {
       featured: true,
     },
     {
-      name: 'The Mayfair Executive Studio',
+      name: 'The United States Executive Studio',
       slug: 'the-mayfair-executive-studio',
       shortDescription: 'Acoustically isolated garden pavilion designed for undisturbed executive productivity and client hosting.',
-      description: 'Designed specifically for discerning professionals, The Mayfair Executive Studio delivers quiet luxury in your garden. With lab-tested 44dB acoustic sound dampening, full-height sliding glass doors, integrated CAT6 networking, and hidden dimmable architectural LED coving, it transforms garden space into an inspiring workplace.',
+      description: 'Designed specifically for discerning professionals, The United States Executive Studio delivers quiet luxury in your garden. With lab-tested 44dB acoustic sound dampening, full-height sliding glass doors, integrated CAT6 networking, and hidden dimmable architectural LED coving, it transforms garden space into an inspiring workplace.',
       price: 22500,
       promotionalPrice: 19950,
       category: catMap['garden-studios-offices'],
@@ -282,7 +282,7 @@ export async function seedDatabase(force = false) {
   const reviewsData = [
     {
       customerName: 'Victoria & Alistair Sterling',
-      customerLocation: 'Kensington, London',
+      customerLocation: 'Kensington, New York',
       customerRole: 'Architectural Consultant',
       customerPhoto: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
       reviewText: 'The Kensington Villa Pod surpassed all expectations. As architects ourselves, our standards were exacting. The timber finish and thermal performance through freezing temperatures are extraordinary. Placing our order request with a 65% deposit stage was straightforward and entirely professional.',
@@ -296,7 +296,7 @@ export async function seedDatabase(force = false) {
       customerLocation: 'Edinburgh, Scotland',
       customerRole: 'University Professor',
       customerPhoto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80',
-      reviewText: 'Installed the Cotswold Eco-Retreat on our highlands acreage. Completely self-sufficient with solar and wood heating. The TinyHome concierge guided us through site access and delivery effortlessly. Truly exceptional British craftsmanship.',
+      reviewText: 'Installed the Cotswold Eco-Retreat on our highlands acreage. Completely self-sufficient with solar and wood heating. The TinyHome concierge guided us through site access and delivery effortlessly. Truly exceptional United States craftsmanship.',
       starRating: 5,
       publicationDate: new Date('2026-10-02'),
       isPublished: true,
@@ -304,10 +304,10 @@ export async function seedDatabase(force = false) {
     },
     {
       customerName: 'Charlotte & Mark Evans',
-      customerLocation: 'Oxford, United Kingdom',
+      customerLocation: 'Oxford, United States',
       customerRole: 'Private Homeowners',
       customerPhoto: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-      reviewText: 'We needed a dedicated garden workspace for Mark’s software business. The Mayfair Executive Studio was delivered on time and looks breathtaking nestled in our garden. No hidden fees or automated card charges — everything was transparent.',
+      reviewText: 'We needed a dedicated garden workspace for Mark’s software business. The United States Executive Studio was delivered on time and looks breathtaking nestled in our garden. No hidden fees or automated card charges — everything was transparent.',
       starRating: 5,
       publicationDate: new Date('2026-10-25'),
       isPublished: true,
@@ -315,7 +315,7 @@ export async function seedDatabase(force = false) {
     },
     {
       customerName: 'James Montgomery',
-      customerLocation: 'Surrey, United Kingdom',
+      customerLocation: 'Surrey, United States',
       customerRole: 'Estate Manager',
       customerPhoto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80',
       reviewText: 'Our luxury holiday let revenue doubled within 60 days of installing the Nordic Lodge. Beautiful, durable materials that look as pristine today as the day they were delivered.',
@@ -334,7 +334,7 @@ export async function seedDatabase(force = false) {
     fullName: 'Lady Eleanor Vance',
     phoneNumber: '+44 7700 900123',
     email: 'eleanor.vance@vancemail.co.uk',
-    country: 'United Kingdom',
+    country: 'United States',
     city: 'Bath',
     neighborhood: 'Royal Crescent',
     deliveryAddress: '18 Royal Crescent, Bath, BA1 2EE',
@@ -431,7 +431,7 @@ export async function seedDatabase(force = false) {
       fullName: 'George Hamilton',
       phoneNumber: '+44 7890 123456',
       email: 'ghamilton@financeltd.co.uk',
-      country: 'United Kingdom',
+      country: 'United States',
       city: 'Weybridge',
       neighborhood: 'St George’s Hill',
       deliveryAddress: '42 Pine Wood Drive, Weybridge, KT13 0NL',

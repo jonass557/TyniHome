@@ -64,26 +64,26 @@ export async function createOrderRequest(orderData) {
   const deliveryFee = roundToPence(settings.standardDeliveryFee || 0);
   const totalAmount = roundToPence(productTotal + deliveryFee);
 
-  // Validate payment preference
-  let effectivePreference = paymentPreference;
+  // Validate payment preference across the 4 configured options
+  let effectivePreference = paymentPreference || 'option_3';
   if (!settings.allowPartialPayment || settings.requireFullPaymentOnly) {
-    effectivePreference = 'full_payment';
+    effectivePreference = 'option_4';
   }
 
   let depositPercentage = 100;
-  let expectedInitialPayment = totalAmount;
-  let expectedRemainingBalance = 0;
-
-  if (effectivePreference === 'partial_deposit') {
-    depositPercentage = settings.defaultDepositPercentage || 65;
-    expectedInitialPayment = roundToPence(totalAmount * (depositPercentage / 100));
-    expectedRemainingBalance = roundToPence(totalAmount - expectedInitialPayment);
+  if (effectivePreference === 'option_1') {
+    depositPercentage = settings.option1Percentage ?? 10;
+  } else if (effectivePreference === 'option_2') {
+    depositPercentage = settings.option2Percentage ?? 15;
+  } else if (effectivePreference === 'option_3' || effectivePreference === 'partial_deposit') {
+    depositPercentage = settings.defaultDepositPercentage ?? 65;
   } else {
-    effectivePreference = 'full_payment';
-    depositPercentage = settings.fullPaymentPercentage || 100;
-    expectedInitialPayment = roundToPence(totalAmount * (depositPercentage / 100));
-    expectedRemainingBalance = roundToPence(totalAmount - expectedInitialPayment);
+    effectivePreference = effectivePreference === 'full_payment' ? 'full_payment' : 'option_4';
+    depositPercentage = settings.fullPaymentPercentage ?? 100;
   }
+
+  const expectedInitialPayment = roundToPence(totalAmount * (depositPercentage / 100));
+  const expectedRemainingBalance = roundToPence(totalAmount - expectedInitialPayment);
 
   // 4. Generate unique order reference
   let orderReference = generateOrderReference();
@@ -110,7 +110,7 @@ export async function createOrderRequest(orderData) {
       fullName: customer.fullName,
       phoneNumber: customer.phoneNumber,
       email: customer.email.toLowerCase(),
-      country: customer.country || 'United Kingdom',
+      country: customer.country || 'United States',
       city: customer.city,
       neighborhood: customer.neighborhood,
       deliveryAddress: customer.deliveryAddress,
@@ -125,7 +125,7 @@ export async function createOrderRequest(orderData) {
       fullName: customer.fullName,
       phoneNumber: customer.phoneNumber,
       email: customer.email.toLowerCase(),
-      country: customer.country || 'United Kingdom',
+      country: customer.country || 'United States',
       city: customer.city,
       neighborhood: customer.neighborhood,
       deliveryAddress: customer.deliveryAddress,

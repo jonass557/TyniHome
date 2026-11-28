@@ -63,7 +63,7 @@ export function ProductCatalogue({ selectedCategory, onSelectCategory }) {
             <span>Official Catalogue &bull; USD ($) Pricing</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight">
-            Curated British Modular Residences
+            Curated United States Modular Residences
           </h2>
           <p className="mt-4 text-slate-600 text-base leading-relaxed">
             Every dwelling is designed to passive standards with precision steel or timber frames.

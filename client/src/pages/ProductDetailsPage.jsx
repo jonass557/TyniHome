@@ -90,7 +90,7 @@ export function ProductDetailsPage() {
               {hasPromo && (
                 <div className="absolute top-4 left-4">
                   <span className="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-bold tracking-wide shadow-md">
-                    Special British Promotion
+                    Special United States Promotion
                   </span>
                 </div>
               )}
@@ -133,7 +133,7 @@ export function ProductDetailsPage() {
               {/* Official Price in USD ($) */}
               <div className="p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
-                  Official British Price (GBP £)
+                  Official United States Price (GBP £)
                 </span>
                 <div className="flex items-baseline space-x-3 mt-1">
                   <span className="font-serif text-3xl sm:text-4xl font-extrabold text-slate-950">

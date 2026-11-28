@@ -24,7 +24,7 @@ const customerSchema = new mongoose.Schema(
     country: {
       type: String,
       required: [true, 'Country is required'],
-      default: 'United Kingdom',
+      default: 'United States',
       trim: true,
     },
     city: {

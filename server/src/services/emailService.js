@@ -18,9 +18,15 @@ function buildAdminNotificationTemplate({ order, settings, dashboardUrl }) {
     timeStyle: 'medium',
   });
 
-  const preferenceLabel = order.paymentPreference === 'full_payment'
-    ? 'Full Payment (100%)'
-    : `Partial Payment / Deposit (${order.depositPercentage}%)`;
+  const preferenceLabelMap = {
+    option_1: `Option 1: Deposit (${order.depositPercentage}%)`,
+    option_2: `Option 2: Deposit (${order.depositPercentage}%)`,
+    option_3: `Option 3: Deposit (${order.depositPercentage}%)`,
+    option_4: `Option 4: Full Payment (${order.depositPercentage}%)`,
+    full_payment: `Full Payment (${order.depositPercentage}%)`,
+    partial_deposit: `Partial Deposit (${order.depositPercentage}%)`,
+  };
+  const preferenceLabel = preferenceLabelMap[order.paymentPreference] || `Payment (${order.depositPercentage}%)`;
 
   return `
 <!DOCTYPE html>
@@ -198,7 +204,11 @@ function buildCustomerAcknowledgementTemplate({ order, settings }) {
         <h3 style="margin-top:0; color:#0f172a; font-size:16px;">Summary of Request</h3>
         <p style="margin: 4px 0; font-size: 14px;"><strong>Product:</strong> ${order.product?.name} (x${order.quantity})</p>
         <p style="margin: 4px 0; font-size: 14px;"><strong>Total Amount:</strong> ${formattedTotalAmount}</p>
-        <p style="margin: 4px 0; font-size: 14px;"><strong>Payment Preference:</strong> ${order.paymentPreference === 'full_payment' ? 'Full Payment (100%)' : `Partial Payment / Deposit (${order.depositPercentage}%)`}</p>
+        <p style="margin: 4px 0; font-size: 14px;"><strong>Payment Preference:</strong> ${
+          order.paymentPreference === 'option_4' || order.paymentPreference === 'full_payment'
+            ? `Full Payment (${order.depositPercentage}%)`
+            : `Deposit Option (${order.depositPercentage}%)`
+        }</p>
         <p style="margin: 4px 0; font-size: 14px;"><strong>Expected Initial Payment:</strong> ${formattedExpectedDeposit}</p>
         <p style="margin: 4px 0; font-size: 14px;"><strong>Remaining Balance:</strong> ${formattedRemainingBalance}</p>
       </div>

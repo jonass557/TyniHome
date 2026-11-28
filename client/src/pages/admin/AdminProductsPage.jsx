@@ -273,7 +273,7 @@ export function AdminProductsPage() {
             Product Management
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            Create, edit, price in USD ($), and manage availability of British modular dwellings.
+            Create, edit, price in USD ($), and manage availability of United States modular dwellings.
           </p>
         </div>
 

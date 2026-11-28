@@ -76,7 +76,7 @@ export function AdminOverviewPage() {
             className="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs font-semibold shadow-sm transition-all"
           >
             <PoundSterling className="w-3.5 h-3.5" />
-            <span>Modifier les % (Options 1 & 2)</span>
+            <span>Modifier les % (Options 1–4)</span>
           </Link>
 
           <button

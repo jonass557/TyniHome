@@ -34,20 +34,34 @@ const storeSettingsSchema = new mongoose.Schema(
       immutable: true, // Fixed to £
     },
 
-    // Financial Configuration
-    fullPaymentPercentage: {
+    // Financial Configuration (4 Payment Options)
+    option1Percentage: {
       type: Number,
       required: true,
       min: 1,
       max: 100,
-      default: 100, // Option 1 default 100%
+      default: 10, // Option 1 default 10%
+    },
+    option2Percentage: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 100,
+      default: 15, // Option 2 default 15%
     },
     defaultDepositPercentage: {
       type: Number,
       required: true,
       min: 1,
       max: 100,
-      default: 65, // Option 2 default 65%
+      default: 65, // Option 3 default 65%
+    },
+    fullPaymentPercentage: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 100,
+      default: 100, // Option 4 default 100%
     },
     allowPartialPayment: {
       type: Boolean,
@@ -92,7 +106,7 @@ const storeSettingsSchema = new mongoose.Schema(
     },
     storeAddress: {
       type: String,
-      default: 'Mayfair Architecture Studio, 14 Hanover Square, London, W1S 1HP, United Kingdom',
+      default: 'United States Architecture Studio, 350 Fifth Avenue, New York, NY 10118, United States',
       trim: true,
     },
 
@@ -107,7 +121,7 @@ const storeSettingsSchema = new mongoose.Schema(
     // Legal & Editorial Content
     aboutUs: {
       type: String,
-      default: 'TinyHome Living crafts bespoke, energy-efficient micro-dwellings, luxury garden studios, and eco-retreats handcrafted in the United Kingdom. We blend minimalist elegance with British engineering excellence.',
+      default: 'TinyHome Living crafts bespoke, energy-efficient micro-dwellings, luxury garden studios, and eco-retreats handcrafted in the United States. We blend minimalist elegance with United States engineering excellence.',
     },
     termsAndConditions: {
       type: String,

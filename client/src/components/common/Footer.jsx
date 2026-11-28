@@ -25,7 +25,7 @@ export function Footer() {
             </p>
             <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-brand-400 font-medium">
               <ShieldCheck className="w-4 h-4" />
-              <span>Official Currency: British Pound ($ USD)</span>
+              <span>Official Currency: United States Pound ($ USD)</span>
             </div>
           </div>
 
@@ -70,13 +70,10 @@ export function Footer() {
             </h4>
             <div className="text-xs space-y-2.5 leading-relaxed text-slate-400">
               <p>
-                <strong className="text-slate-200">1. Order Request:</strong> Submit your specifications with your preferred initial deposit preference (e.g. 65% deposit or 100% full payment).
+                <strong className="text-slate-200">1. Order Request:</strong> Submit your specifications with your preferred deposit option (10%, 15%, 65%, or 100%).
               </p>
               <p>
-                <strong className="text-slate-200">2. No Online Cards:</strong> No card or gateway payments are processed online.
-              </p>
-              <p>
-                <strong className="text-slate-200">3. Personal Consultation:</strong> Our architectural team contacts you directly to review plot surveys, transport logistics, and confirm formal BACS payment schedules.
+                <strong className="text-slate-200">2. Personal Consultation:</strong> Our architectural team contacts you directly to review plot surveys, transport logistics, and confirm payment schedules.
               </p>
             </div>
           </div>
@@ -84,13 +81,13 @@ export function Footer() {
           {/* Direct Concierge Contact */}
           <div className="space-y-3">
             <h4 className="text-white font-serif font-bold text-base mb-4 tracking-wide">
-              London Concierge Studio
+              United States Concierge Studio
             </h4>
             <div className="space-y-3 text-sm">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-4 h-4 text-brand-500 mt-1 flex-shrink-0" />
                 <span className="text-xs text-slate-300">
-                  {settings.storeAddress || 'Mayfair Architecture Studio, London, UK'}
+                  {settings.storeAddress || 'United States Architecture Studio, New York, USA'}
                 </span>
               </div>
               <div className="flex items-center space-x-3">

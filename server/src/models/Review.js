@@ -10,7 +10,7 @@ const reviewSchema = new mongoose.Schema(
     customerLocation: {
       type: String,
       trim: true,
-      default: 'United Kingdom',
+      default: 'United States',
     },
     customerRole: {
       type: String,

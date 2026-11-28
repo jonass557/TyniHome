@@ -21,9 +21,16 @@ export function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl space-y-8">
           {/* Eyebrow badge */}
-          <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-brand-900/60 border border-brand-700/50 text-brand-300 text-xs font-semibold backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
-            <span>Handcrafted in the United Kingdom &bull; Official Currency: USD ($)</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-brand-900/60 border border-brand-700/50 text-brand-300 text-xs font-semibold backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+              <span>Handcrafted in the United States &bull; Official Currency: USD ($)</span>
+            </div>
+
+            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-bold backdrop-blur-md shadow-sm">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <span>Monthly plan/Finance available</span>
+            </div>
           </div>
 
           {/* Headline */}
@@ -34,7 +41,7 @@ export function HeroSection() {
           {/* Subtitle */}
           <p className="text-lg sm:text-xl text-slate-300 leading-relaxed font-light">
             Precision-engineered tiny homes, executive garden pavilions, and off-grid eco-cabins.
-            Choose your model and submit an order request with flexible deposit options — fully managed by our British architectural team.
+            Choose your model and submit an order request with flexible deposit options — fully managed by our United States architectural team.
           </p>
 
           {/* CTA Buttons */}
@@ -63,8 +70,8 @@ export function HeroSection() {
                 <Hammer className="w-5 h-5" />
               </div>
               <div className="text-xs">
-                <p className="font-semibold text-white">British Craftsmanship</p>
-                <p className="text-slate-400">Manufactured in the UK</p>
+                <p className="font-semibold text-white">United States Craftsmanship</p>
+                <p className="text-slate-400">Manufactured in the United States</p>
               </div>
             </div>
 
@@ -83,8 +90,8 @@ export function HeroSection() {
                 <Trees className="w-5 h-5" />
               </div>
               <div className="text-xs">
-                <p className="font-semibold text-white">Flexible Payments</p>
-                <p className="text-slate-400">Custom deposit in USD ($)</p>
+                <p className="font-semibold text-white">Monthly plan/Finance available</p>
+                <p className="text-slate-400">10%, 15%, 65% or 100% in USD ($)</p>
               </div>
             </div>
           </div>
