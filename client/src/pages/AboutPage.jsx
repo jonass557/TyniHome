@@ -66,7 +66,7 @@ export function AboutPage() {
             </div>
             <h3 className="font-serif text-lg font-bold text-slate-900">10-Year Structural Guarantee</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Full structural insurance backed by UK manufacturing warranties for complete client peace of mind.
+              Full structural insurance backed by United States manufacturing warranties for complete client peace of mind.
             </p>
           </div>
         </div>

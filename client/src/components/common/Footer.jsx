@@ -84,16 +84,10 @@ export function Footer() {
               United States Concierge Studio
             </h4>
             <div className="space-y-3 text-sm">
-              <div className="flex items-start space-x-3">
-                <MapPin className="w-4 h-4 text-brand-500 mt-1 flex-shrink-0" />
-                <span className="text-xs text-slate-300">
-                  {settings.storeAddress || 'United States Architecture Studio, New York, USA'}
-                </span>
-              </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-4 h-4 text-brand-500 flex-shrink-0" />
                 <a href={`tel:${settings.phoneNumber}`} className="text-xs text-slate-300 hover:text-white">
-                  {settings.phoneNumber || '+44 20 7946 0912'}
+                  {settings.phoneNumber || '+1 555 019 2834'}
                 </a>
               </div>
               <div className="flex items-center space-x-3">
@@ -121,9 +115,8 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} {settings.storeName || 'TinyHome Living Ltd'}. Registered in England & Wales. All pricing in USD ($).</p>
+          <p>&copy; 2026 tinyhomluxurliving Registered in united states</p>
           <div className="flex items-center space-x-6 mt-4 sm:mt-0">
-            <Link to="/about" className="hover:text-slate-400">Terms of Service</Link>
             <Link to="/about" className="hover:text-slate-400">Privacy Policy</Link>
             <Link to="/admin/login" className="hover:text-slate-400">Staff Portal</Link>
           </div>

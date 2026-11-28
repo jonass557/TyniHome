@@ -55,22 +55,12 @@ export function ContactPage() {
             <div className="space-y-6 text-sm">
               <div className="flex items-start space-x-4">
                 <div className="p-3 rounded-xl bg-slate-900 text-brand-400 border border-slate-800 flex-shrink-0">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white text-xs uppercase tracking-wider text-slate-400">United States Address</h4>
-                  <p className="text-slate-200 mt-1 text-sm">{settings.storeAddress || '350 Fifth Avenue, New York, NY 10118'}</p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="p-3 rounded-xl bg-slate-900 text-brand-400 border border-slate-800 flex-shrink-0">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="font-semibold text-white text-xs uppercase tracking-wider text-slate-400">Telephone</h4>
                   <a href={`tel:${settings.phoneNumber}`} className="text-slate-200 mt-1 text-sm block hover:text-white">
-                    {settings.phoneNumber || '+44 20 7946 0912'}
+                    {settings.phoneNumber || '+1 555 019 2834'}
                   </a>
                 </div>
               </div>

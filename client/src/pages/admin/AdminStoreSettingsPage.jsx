@@ -303,16 +303,6 @@ export function AdminStoreSettingsPage() {
                 className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs"
               />
             </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">United States Studio Address</label>
-              <input
-                type="text"
-                value={storeAddress}
-                onChange={(e) => setStoreAddress(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs"
-              />
-            </div>
           </div>
         </div>
 

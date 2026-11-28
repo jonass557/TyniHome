@@ -187,7 +187,7 @@ export function ProductDetailsPage() {
                 </div>
                 <div className="flex items-center space-x-2">
                   <Truck className="w-4 h-4 text-brand-600 flex-shrink-0" />
-                  <span>UK-Wide Turnkey Delivery</span>
+                  <span>United States Turnkey Delivery</span>
                 </div>
               </div>
             </div>
